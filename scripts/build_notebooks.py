@@ -39,6 +39,25 @@ def make_notebook(cells: list[dict]) -> dict:
 
 
 NOTEBOOKS = {
+    "00_python_numpy_pandas_ml.ipynb": [
+        _md("# 00 — Python, NumPy, Pandas & scikit-learn Quickstart\n\n## Predict (before running)\nWhy must we fit the scaler (`StandardScaler`) ONLY on `X_train` and never on `X_test`?"),
+        _code(
+            "import numpy as np\n"
+            "# Minimal train/test split & linear model without leakage\n"
+            "X = np.array([[1.0], [2.0], [3.0], [4.0], [5.0], [6.0]])\n"
+            "y = np.array([2.1, 4.0, 5.9, 8.2, 9.8, 12.1])\n"
+            "X_train, X_test = X[:4], X[4:]\n"
+            "y_train, y_test = y[:4], y[4:]\n"
+            "mean, std = X_train.mean(), X_train.std()\n"
+            "X_train_s = (X_train - mean) / std\n"
+            "X_test_s = (X_test - mean) / std\n"
+            "w = float((X_train_s.ravel() @ y_train) / (X_train_s.ravel() @ X_train_s.ravel()))\n"
+            "b = float(y_train.mean())\n"
+            "preds = w * X_test_s.ravel() + b\n"
+            "print('Test predictions:', np.round(preds, 2), 'Actual:', y_test)"
+        ),
+        _md("## Next Step\n- Try the same pipeline with `scikit-learn`: `LogisticRegression` and `classification_report`."),
+    ],
     "01_dot_product_and_cosine.ipynb": [
         _md("# 01 — Dot Product & Cosine Similarity\n\n## Predict (before running)\nIf two vectors point in **opposite** directions (180 degrees apart), what will their cosine similarity be?"),
         _code(
@@ -188,6 +207,25 @@ NOTEBOOKS = {
             "    return out\n\n"
             "for idx, c in enumerate(chunk(doc, 80, 20), 1):\n"
             "    print(f'Chunk {idx}: {c!r}')"
+        ),
+        _md("## Compare with\n- [RAG Chunking & Overlap](https://hemant2ai.github.io/ai-visual-lab/)"),
+    ],
+    "09_pytorch_and_hf_quickstart.ipynb": [
+        _md("# 09 — PyTorch Training Loop & Hugging Face Pattern\n\n## Predict (before running)\nWhat happens if you forget `optimizer.zero_grad()` inside a PyTorch training loop?"),
+        _code(
+            "# Conceptual PyTorch training loop structure (install torch to execute)\n"
+            "PYTORCH_TEMPLATE = '''\n"
+            "import torch, torch.nn as nn\n"
+            "model = nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 1))\n"
+            "opt = torch.optim.AdamW(model.parameters(), lr=1e-3)\n"
+            "loss_fn = nn.MSELoss()\n"
+            "for epoch in range(20):\n"
+            "    opt.zero_grad()\n"
+            "    loss = loss_fn(model(X_batch), y_batch)\n"
+            "    loss.backward()\n"
+            "    opt.step()\n"
+            "'''\n"
+            "print(PYTORCH_TEMPLATE)"
         ),
     ],
 }

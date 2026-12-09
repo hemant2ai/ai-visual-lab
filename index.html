@@ -71,7 +71,7 @@
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-ghost" type="button" onclick="openStage('resources')">15 External Explainers</button>
-        <a class="btn" href="https://github.com/hemant2ai/ai-visual-lab/tree/main/notebooks" target="_blank" rel="noopener">8 Python Notebooks ↗</a>
+        <a class="btn" href="https://github.com/hemant2ai/ai-visual-lab/tree/main/notebooks" target="_blank" rel="noopener">10 Python Notebooks ↗</a>
       </div>
     </header>
 
@@ -284,7 +284,8 @@
           <div>
             <label>Target Career Track</label>
             <select id="pRole">
-              <option value="genai">Generative AI / LLM App Engineer</option>
+              <option value="genai">Generative AI Engineer</option>
+              <option value="llm">LLM Application Developer</option>
               <option value="aiml">AI / ML Engineer</option>
               <option value="ds">Data Scientist</option>
               <option value="research">AI Research / Deep Learning</option>
@@ -293,6 +294,40 @@
           </div>
         </div>
         <div id="pPlanOut" class="stat" style="color:var(--text); font-family:inherit; margin-top:10px;"></div>
+      </div>
+
+      <strong>6 AI Career Role Skill Maps</strong>
+      <div class="res-grid" style="margin-bottom:18px;">
+        <div class="res-card"><strong>AI / ML Engineer</strong><div style="color:var(--muted);">Skills: Python, scikit-learn, PyTorch, APIs, MLOps<br/>Build: End-to-end deployed ML service</div></div>
+        <div class="res-card"><strong>Data Scientist</strong><div style="color:var(--muted);">Skills: SQL, Pandas, Statistics, XGBoost, SHAP<br/>Build: Churn/fraud predictor + error analysis</div></div>
+        <div class="res-card"><strong>Generative AI Engineer</strong><div style="color:var(--muted);">Skills: Transformers, LoRA, Quantization, vLLM, Evals<br/>Build: Fine-tuned + evaluated domain model</div></div>
+        <div class="res-card"><strong>LLM App Developer</strong><div style="color:var(--muted);">Skills: RAG, Reranking, Tool Calling, Structured JSON<br/>Build: Cited RAG assistant with 30+ evals</div></div>
+        <div class="res-card"><strong>AI Research / DL</strong><div style="color:var(--muted);">Skills: Linear Algebra, Autograd, PyTorch, Papers<br/>Build: Re-implement Attention/LoRA from scratch</div></div>
+        <div class="res-card"><strong>AI Product &amp; Automation</strong><div style="color:var(--muted);">Skills: Workflows, Evals, Cost/Latency, UX<br/>Build: Multi-step agent with fallback &amp; logs</div></div>
+      </div>
+
+      <div class="box" style="margin-bottom:18px;">
+        <strong>Project Portfolio Builder (Concept → Code → Shipped Rubric)</strong>
+        <div style="margin-top:6px;">
+          1. <strong>Beginner:</strong> Tabular ML Predictor + Error Analysis (no data leakage, Confusion Matrix + F1).<br />
+          2. <strong>Intermediate:</strong> Evaluated RAG Q&amp;A Assistant (overlap chunking, citations, measured <code>Recall@3</code>).<br />
+          3. <strong>Advanced:</strong> Tool-Calling Agent with <code>unittest</code>, retry handling &amp; cost logging.<br />
+          <a href="https://github.com/hemant2ai/ai-visual-lab/blob/main/capstones/README.md" target="_blank" rel="noopener">Open Full Capstone Rubrics ↗</a>
+        </div>
+      </div>
+
+      <div class="box" style="margin-bottom:18px;">
+        <strong>AI Developments Tracker (What Changed &amp; What to Study Next)</strong>
+        <div style="margin-top:6px;">
+          • <strong>GQA / MQA Inference:</strong> Shared KV heads cut context memory 4×–8× → Study Stage 4 VRAM + <a href="https://handbook.modular.com/" target="_blank" rel="noopener">Modular Handbook ↗</a>.<br />
+          • <strong>DPO &amp; Reasoning Post-Training:</strong> Preference alignment without separate PPO reward models → Study Stage 4 Alignment.<br />
+          • <strong>Agentic Evals &amp; Structured Outputs:</strong> Shift from prompt tweaking to automated regression suites → Study Stage 5 Evals.
+        </div>
+      </div>
+
+      <div class="box" style="margin-bottom:18px;">
+        <strong>Knowledge &amp; Skill Assessment (<span id="assessScore">0 / 4</span> Verified)</strong>
+        <div id="assessQuiz" style="margin-top:8px;"></div>
       </div>
 
       <strong>Top AI / ML Interview Drills (Click to reveal answer)</strong>
@@ -571,14 +606,40 @@
         ml: "Jump to Stage 4 (LLMs & LoRA) → Stage 5 (RAG, Agents & Evals)."
       };
       const roleMap = {
-        genai: "Build: Evaluated RAG Q&A with reranking & citations + Tool-Calling Agent.",
-        aiml: "Build: End-to-end PyTorch/scikit-learn pipeline + deployed API with monitoring.",
+        genai: "Build: Fine-tuned + evaluated domain model + RAG.",
+        llm: "Build: Evaluated RAG Q&A with reranking, citations & 30+ evals.",
+        aiml: "Build: End-to-end PyTorch/scikit-learn pipeline + deployed API.",
         ds: "Build: SQL + Tabular ML (XGBoost/SHAP) + error-analysis report.",
-        research: "Build: Re-implement Attention & LoRA from scratch in PyTorch + ablation study.",
+        research: "Build: Re-implement Attention & LoRA from scratch in PyTorch.",
         auto: "Build: Multi-step agent workflow with structured JSON + cost/latency logging."
       };
       document.getElementById("pPlanOut").innerHTML = `<strong>Your Path:</strong> ${startMap[lvl]}<br /><strong>Target Capstone:</strong> ${roleMap[role]}`;
     }
+
+    const ASSESS_QS = [
+      { q: "1. Why must StandardScaler be fit ONLY on X_train?", opts: ["Speed", "Prevent test data leakage", "Reduce RAM"], ans: 1 },
+      { q: "2. What happens to 4-bit quantization vs total inference VRAM?", opts: ["Cuts weights ~4x; KV-cache still scales with context", "Cuts KV-cache 10x", "Eliminates GPU need"], ans: 0 },
+      { q: "3. Which metric catches an imbalanced 99%-accuracy fraud trap?", opts: ["Recall & F1", "Training Loss", "Batch Size"], ans: 0 },
+      { q: "4. Why combine RAG and LoRA?", opts: ["RAG adds fresh cited facts; LoRA adapts format/behavior", "They are identical", "LoRA replaces databases"], ans: 0 }
+    ];
+    const assessState = {};
+    function renderAssess() {
+      const score = Object.values(assessState).filter(Boolean).length;
+      document.getElementById("assessScore").textContent = `${score} / ${ASSESS_QS.length}`;
+      document.getElementById("assessQuiz").innerHTML = ASSESS_QS.map((item, qi) => `
+        <div style="margin-bottom:10px;">
+          <div>${item.q}</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+            ${item.opts.map((o, oi) => `<button class="btn btn-ghost" style="padding:4px 9px; font-size:0.8rem;" onclick="checkAssess(${qi},${oi})">${o}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+    window.checkAssess = function(qi, oi) {
+      assessState[qi] = (oi === ASSESS_QS[qi].ans);
+      renderAssess();
+    };
+    renderAssess();
 
     const INTERVIEW_QS = [
       ["When should you combine RAG and Fine-Tuning (LoRA)?", "RAG injects fresh/private facts with citations; LoRA adapts output format, tone, or domain reasoning. Production systems often use both."],

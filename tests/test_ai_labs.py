@@ -60,7 +60,7 @@ class TestAIVisualLab(unittest.TestCase):
     def test_notebooks_valid_nbformat(self) -> None:
         nb_dir = Path(__file__).resolve().parent.parent / "notebooks"
         files = sorted(nb_dir.glob("*.ipynb"))
-        self.assertEqual(len(files), 8)
+        self.assertEqual(len(files), 10)
         for f in files:
             nb = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual(nb["nbformat"], 4)
