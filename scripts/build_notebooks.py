@@ -1,4 +1,4 @@
-"""Generate 5 self-contained, runnable Jupyter notebooks with Predict-Before-Run cells."""
+"""Generate 8 self-contained, runnable Jupyter notebooks covering the full AI stack."""
 
 from __future__ import annotations
 
@@ -45,8 +45,7 @@ NOTEBOOKS = {
             "import numpy as np\n"
             "import matplotlib.pyplot as plt\n\n"
             "a = np.array([2.0, 1.0])\n"
-            "angles_deg = [0, 45, 90, 135, 180]\n"
-            "for deg in angles_deg:\n"
+            "for deg in [0, 45, 90, 135, 180]:\n"
             "    rad = np.deg2rad(deg)\n"
             "    b = np.array([np.cos(rad), np.sin(rad)]) * 2.0\n"
             "    dot = float(np.dot(a, b))\n"
@@ -59,10 +58,10 @@ NOTEBOOKS = {
             "ax.set_xlim(-3, 3); ax.set_ylim(-3, 3); ax.grid(True); ax.legend(); ax.set_title('Dot Product & Orthogonality')\n"
             "plt.show()"
         ),
-        _md("## Try changing\n- Change `a = np.array([10.0, 0.0])` — notice `dot` grows 5x while `cosine` stays unchanged.\n- **Compare with:** [Seeing Theory](https://seeing-theory.brown.edu/) & [Apple Embedding Atlas](https://apple.github.io/embedding-atlas/)"),
+        _md("## Compare with\n- [Seeing Theory](https://seeing-theory.brown.edu/) & [Apple Embedding Atlas](https://apple.github.io/embedding-atlas/)"),
     ],
     "02_softmax_and_temperature.ipynb": [
-        _md("# 02 — Softmax & Temperature Scaling\n\n## Predict (before running)\nAs temperature drops from `2.0` down to `0.1`, does the output distribution become **flatter** or **sharper**?"),
+        _md("# 02 — Softmax, Temperature, Top-K & Top-P\n\n## Predict (before running)\nAs temperature drops from `2.0` down to `0.2`, does the output distribution become **flatter** or **sharper**?"),
         _code(
             "import numpy as np\n"
             "import matplotlib.pyplot as plt\n\n"
@@ -80,10 +79,10 @@ NOTEBOOKS = {
             "    ax.set_ylim(0, 1.05)\n"
             "plt.tight_layout(); plt.show()"
         ),
-        _md("## Try changing\n- Set `T = 0.01` (near greedy argmax) vs `T = 5.0` (near uniform).\n- **Compare with:** [Transformer Explainer](https://poloclub.github.io/transformer-explainer/)"),
+        _md("## Compare with\n- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/)"),
     ],
     "03_gradient_descent.ipynb": [
-        _md("# 03 — Gradient Descent & Learning Rate\n\n## Predict (before running)\nFor `L(w) = w^2`, what happens when learning rate `lr = 1.05`?"),
+        _md("# 03 — Gradient Descent & Learning Rate\n\n## Predict (before running)\nFor `L(w) = w^2`, what happens when learning rate `lr = 1.03`?"),
         _code(
             "import numpy as np\n"
             "import matplotlib.pyplot as plt\n\n"
@@ -103,23 +102,20 @@ NOTEBOOKS = {
             "    ax.set_title(title); ax.grid(True)\n"
             "plt.tight_layout(); plt.show()"
         ),
-        _md("## Try changing\n- Test `lr = 0.5` (jumps straight to `0` in 1 step!) vs `lr = 0.9` (oscillates before settling).\n- **Compare with:** [TensorFlow Playground](https://playground.tensorflow.org/)"),
+        _md("## Compare with\n- [TensorFlow Playground](https://playground.tensorflow.org/)"),
     ],
     "04_backpropagation_2layer.ipynb": [
         _md("# 04 — Backpropagation Through a 2-Layer Network\n\n## Predict (before running)\nWhy does the gradient of Layer 1 weights depend on the weights of Layer 2?"),
         _code(
             "import numpy as np\n\n"
-            "np.random.seed(42)\n"
             "x = np.array([[1.0, -0.5]])\n"
             "y_true = np.array([[1.0]])\n"
             "W1 = np.array([[0.6, -0.3], [0.2, 0.8]])\n"
             "W2 = np.array([[0.7], [-0.4]])\n\n"
-            "# Forward pass\n"
             "z1 = x @ W1\n"
-            "a1 = np.maximum(0, z1)  # ReLU\n"
+            "a1 = np.maximum(0, z1)\n"
             "y_pred = a1 @ W2\n"
             "loss = 0.5 * float((y_pred - y_true) ** 2)\n\n"
-            "# Backward pass\n"
             "dL_dy = y_pred - y_true\n"
             "dL_dW2 = a1.T @ dL_dy\n"
             "dL_da1 = dL_dy @ W2.T\n"
@@ -139,21 +135,60 @@ NOTEBOOKS = {
             "tokens = ['The', 'cat', 'sat', 'down']\n"
             "np.random.seed(7)\n"
             "d_k = 4\n"
-            "Q = np.random.randn(4, d_k)\n"
-            "K = np.random.randn(4, d_k)\n"
-            "V = np.random.randn(4, d_k)\n\n"
+            "Q, K, V = np.random.randn(4, d_k), np.random.randn(4, d_k), np.random.randn(4, d_k)\n"
             "scores = (Q @ K.T) / np.sqrt(d_k)\n"
             "mask = np.triu(np.ones((4, 4)) * -1e9, k=1)\n"
             "masked_scores = scores + mask\n"
             "weights = np.exp(masked_scores - np.max(masked_scores, axis=-1, keepdims=True))\n"
-            "weights /= weights.sum(axis=-1, keepdims=True)\n"
-            "out = weights @ V\n\n"
+            "weights /= weights.sum(axis=-1, keepdims=True)\n\n"
             "plt.imshow(weights, cmap='viridis')\n"
             "plt.xticks(range(4), tokens); plt.yticks(range(4), tokens)\n"
             "plt.colorbar(label='Attention Weight'); plt.title('Causal Self-Attention Weights')\n"
             "plt.show()"
         ),
         _md("## Compare with\n- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)\n- [Sebastian Raschka: Attention Variants](https://magazine.sebastianraschka.com/p/visual-attention-variants)"),
+    ],
+    "06_kv_cache_and_vram.ipynb": [
+        _md("# 06 — KV-Cache Growth & GPU VRAM Sizing\n\n## Predict (before running)\nIf you double the context length from `8k` to `16k`, does the **KV-Cache** double even though model weights stay constant?"),
+        _code(
+            "import matplotlib.pyplot as plt\n\n"
+            "contexts = [2048, 4096, 8192, 16384, 32768, 65536]\n"
+            "weights_gb = 14.0  # 7B @ FP16\n"
+            "kv_gbs = [(2 * 2 * 32 * 8 * 128 * c) / 1e9 for c in contexts]\n"
+            "for c, kv in zip(contexts, kv_gbs):\n"
+            "    print(f'ctx={c:6d} -> weights={weights_gb:.1f} GB, kv_cache={kv:.2f} GB, total={weights_gb+kv:.2f} GB')\n\n"
+            "plt.plot(contexts, [weights_gb + k for k in kv_gbs], 'o-', label='Total VRAM (7B FP16)')\n"
+            "plt.plot(contexts, kv_gbs, 's--', label='KV-Cache Only')\n"
+            "plt.xlabel('Context Tokens'); plt.ylabel('GB'); plt.grid(True); plt.legend(); plt.show()"
+        ),
+        _md("## Compare with\n- [Modular LLM Inference Handbook](https://handbook.modular.com/)"),
+    ],
+    "07_lora_and_finetuning.ipynb": [
+        _md("# 07 — LoRA (Low-Rank Adaptation) Parameter Savings\n\n## Predict (before running)\nInstead of updating a `4096 × 4096` weight matrix (`16.7M` params), how many params does a rank `r = 8` LoRA adapter (`A: 4096×8`, `B: 8×4096`) train?"),
+        _code(
+            "d = 4096\n"
+            "full_params = d * d\n"
+            "for r in [4, 8, 16, 32]:\n"
+            "    lora_params = 2 * d * r\n"
+            "    ratio = (lora_params / full_params) * 100\n"
+            "    print(f'rank={r:2d} -> lora={lora_params:,} vs full={full_params:,} ({ratio:.3f}%)')"
+        ),
+    ],
+    "08_rag_chunking_and_retrieval.ipynb": [
+        _md("# 08 — RAG Chunking & Keyword/Overlap Retrieval\n\n## Predict (before running)\nIf a key fact sits right at a chunk boundary and `overlap = 0`, what can happen during retrieval?"),
+        _code(
+            "doc = ('RBI requires Payment Aggregators to maintain an escrow account with a scheduled commercial bank. '\n"
+            "       'Settlement timelines must follow T+1 rules and KYC checks apply to all onboarded merchants.')\n\n"
+            "def chunk(text, size=80, overlap=20):\n"
+            "    out, i = [], 0\n"
+            "    while i < len(text):\n"
+            "        out.append(text[i:i+size])\n"
+            "        if i + size >= len(text): break\n"
+            "        i += size - overlap\n"
+            "    return out\n\n"
+            "for idx, c in enumerate(chunk(doc, 80, 20), 1):\n"
+            "    print(f'Chunk {idx}: {c!r}')"
+        ),
     ],
 }
 

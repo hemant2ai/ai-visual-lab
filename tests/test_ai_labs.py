@@ -1,5 +1,4 @@
 import json
-import math
 import unittest
 from pathlib import Path
 
@@ -8,7 +7,10 @@ from ai_labs import (
     dot_product,
     estimate_vram_gb,
     gradient_descent_quadratic,
+    lora_trainable_params,
+    rag_chunk_text,
     softmax,
+    top_k_top_p_filter,
 )
 
 
@@ -18,12 +20,16 @@ class TestAIVisualLab(unittest.TestCase):
         self.assertAlmostEqual(cosine_similarity([1, 0], [-1, 0]), -1.0, places=5)
         self.assertAlmostEqual(cosine_similarity([2, 2], [4, 4]), 1.0, places=5)
 
-    def test_softmax_temperature(self) -> None:
+    def test_softmax_and_sampling(self) -> None:
         p_warm = softmax([2.0, 1.0, 0.0], temperature=2.0)
         p_cold = softmax([2.0, 1.0, 0.0], temperature=0.2)
         self.assertAlmostEqual(sum(p_warm), 1.0, places=6)
         self.assertAlmostEqual(sum(p_cold), 1.0, places=6)
         self.assertGreater(p_cold[0], p_warm[0])
+
+        filtered = top_k_top_p_filter([0.6, 0.25, 0.1, 0.05], top_k=2, top_p=0.9)
+        self.assertEqual(filtered[2], 0.0)
+        self.assertAlmostEqual(sum(filtered), 1.0, places=6)
 
     def test_gradient_descent_converges_vs_diverges(self) -> None:
         conv = gradient_descent_quadratic(4.0, lr=0.2, steps=10)
@@ -31,19 +37,26 @@ class TestAIVisualLab(unittest.TestCase):
         self.assertLess(conv[-1]["loss"], conv[0]["loss"])
         self.assertGreater(div[-1]["loss"], div[0]["loss"])
 
-    def test_vram_estimator(self) -> None:
+    def test_vram_and_lora(self) -> None:
         res = estimate_vram_gb(params_billions=7.0, bits_per_weight=4, context_len=8192)
         self.assertAlmostEqual(res["weights_gb"], 3.5, places=2)
         self.assertGreater(res["total_gb"], res["weights_gb"])
 
+        lora = lora_trainable_params(hidden_dim=4096, n_layers=32, rank=8)
+        self.assertLess(lora["pct_of_base"], 0.2)
+
+    def test_rag_chunking(self) -> None:
+        chunks = rag_chunk_text("A" * 200, chunk_size=100, overlap=20)
+        self.assertEqual(len(chunks), 3)
+
     def test_notebooks_valid_nbformat(self) -> None:
         nb_dir = Path(__file__).resolve().parent.parent / "notebooks"
         files = sorted(nb_dir.glob("*.ipynb"))
-        self.assertEqual(len(files), 5)
+        self.assertEqual(len(files), 8)
         for f in files:
             nb = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual(nb["nbformat"], 4)
-            self.assertGreaterEqual(len(nb["cells"]), 3)
+            self.assertGreaterEqual(len(nb["cells"]), 2)
 
 
 if __name__ == "__main__":

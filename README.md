@@ -3,32 +3,36 @@
 [![CI](https://github.com/hemant2ai/ai-visual-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/hemant2ai/ai-visual-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Interactive Browser Workbench:** https://hemant2ai.github.io/ai-visual-lab/
+> **Interactive Workbench:** https://hemant2ai.github.io/ai-visual-lab/
 
-**Learn AI visually from one place without writing boilerplate first.** Play with 5 interactive browser labs (`Dot Product & Cosine`, `Softmax & Temperature`, `Gradient Descent`, `Self-Attention Matrix`, `KV-Cache & VRAM`), run 5 self-contained Jupyter notebooks with *"Predict before you run"* prompts, and jump directly to 15 of the internet's best visual AI explainers.
+**Learn the entire modern AI stack visually from one place** — from vectors and backpropagation to tokenization, self-attention, LoRA fine-tuning, KV-cache VRAM sizing, RAG chunking, and AI agent loops.
 
 ---
 
-## Why This Exists
+## Why This Exists (Product & Learning Design)
 
-Curated link lists don't build intuition, and jumping straight into 500-line PyTorch repos hides the core math. **ai-visual-lab** pairs immediate browser-native experiments with short, runnable Python notebooks so you can test predictions, tweak parameters, and see why AI mechanisms behave the way they do.
+Most AI learning repos fail for one of two reasons: they are either **passive link dumps** (you read and forget) or **heavy framework tutorials** (500 lines of PyTorch hide the core idea). **ai-visual-lab** solves this by pairing:
+1. **7 Interactive Visual Stages (`index.html`)** — Every stage explains the **Intuition**, **Business/Product Impact** (cost, latency, VRAM, hallucinations), and **Common Misconception** alongside a live browser simulator.
+2. **8 Runnable Python Notebooks (`notebooks/`)** — Self-contained NumPy/Matplotlib notebooks with *"Predict before you run"* prompts.
+3. **15 Curated External Explainers** — Mapped directly inside the portal for deeper visual study.
 
-## What's Inside
+## 7-Stage Visual Learning Roadmap
 
-1. **Interactive Browser Workbench (`index.html`)** — Zero-install sliders and live canvases for vectors, temperature scaling, learning-rate divergence, causal self-attention, and GPU VRAM sizing.
-2. **5 Runnable Notebooks (`notebooks/`)**:
-   - `01_dot_product_and_cosine.ipynb`
-   - `02_softmax_and_temperature.ipynb`
-   - `03_gradient_descent.ipynb`
-   - `04_backpropagation_2layer.ipynb`
-   - `05_self_attention_qk.ipynb`
-3. **15 Curated Visual Explainers** — Linked directly inside the workbench (3Blue1Brown, Transformer Explainer, Brendan Bycroft, The Illustrated Transformer, TensorFlow Playground, Distill, Sebastian Raschka, Maarten Grootendorst, Modular, Apple Embedding Atlas, Diffusion Explainer, Neuronpedia, Seeing Theory).
+| Stage | Concept | Live Lab | Python Notebook |
+| :--- | :--- | :--- | :--- |
+| **1** | Vectors, Cosine & Gradient Descent | 2D Vector + Loss Curve | `01_dot_product_and_cosine.ipynb`, `03_gradient_descent.ipynb` |
+| **2** | Neural Nets & Backprop | Dying ReLU & Chain Rule | `04_backpropagation_2layer.ipynb` |
+| **3** | BPE Tokenization & Cost | Live Subword Cost Calculator | — |
+| **4** | Transformers & Attention | `Q·Kᵀ` Causal Mask Heatmap | `05_self_attention_qk.ipynb` |
+| **5** | Training & LoRA Fine-Tuning | LoRA Rank Parameter Savings | `07_lora_and_finetuning.ipynb` |
+| **6** | Inference, Sampling & VRAM | Softmax + KV-Cache Calculator | `02_softmax_and_temperature.ipynb`, `06_kv_cache_and_vram.ipynb` |
+| **7** | RAG, Agents & Evals | Chunk Overlap + ReAct Stepper | `08_rag_chunking_and_retrieval.ipynb` |
 
 ## Known Limits
 
-- Interactive labs and notebooks use small toy dimensions (2–4D vectors, 4-token attention, simplified GQA-8 VRAM formula) to make the math transparent rather than to benchmark production models.
+- Interactive labs and notebooks use simplified toy dimensions (2–4D vectors, 4-token attention, character-level RAG chunks, GQA-8 VRAM approximation) to make core AI mechanisms transparent rather than to benchmark production models.
 
-## Local Setup
+## Local Setup & Tests
 
 ```bash
 pip install -r requirements.txt
