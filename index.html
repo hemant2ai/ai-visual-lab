@@ -75,7 +75,7 @@
     </header>
 
     <div class="progress-bar">
-      <div><strong>Learning Roadmap Progress:</strong> <span id="progText">0 / 7 Modules Mastered</span> (saved in browser)</div>
+      <div><strong>Learning Roadmap Progress:</strong> <span id="progText">0 / 9 Modules Mastered</span> (saved in browser)</div>
       <button id="markMasteredBtn" class="btn" type="button">Mark Current Module Mastered ✓</button>
     </div>
 
@@ -87,6 +87,8 @@
       <button class="stage-btn" data-stage="m5"><span>Stage 5</span><strong>Training &amp; LoRA</strong></button>
       <button class="stage-btn" data-stage="m6"><span>Stage 6</span><strong>Sampling &amp; VRAM</strong></button>
       <button class="stage-btn" data-stage="m7"><span>Stage 7</span><strong>RAG &amp; AI Agents</strong></button>
+      <button class="stage-btn" data-stage="m8"><span>Stage 8</span><strong>Exam &amp; Classical ML</strong></button>
+      <button class="stage-btn" data-stage="m9"><span>Stage 9</span><strong>Interviews &amp; Capstones</strong></button>
     </div>
 
     <!-- Stage 1 -->
@@ -251,6 +253,49 @@
       </div>
     </section>
 
+    <!-- Stage 8: Classical ML & Exam Metrics -->
+    <section id="m8" class="panel">
+      <h2>8. Classical ML, Bias–Variance &amp; Exam Metrics</h2>
+      <div class="concept-meta">
+        <div class="box"><strong>Exam Core</strong>University &amp; GATE AI/ML exams test Linear/Logistic Regression, Decision Trees, SVM, K-Means, PCA, Bayes' Theorem, and Search (BFS, A*, Minimax).</div>
+        <div class="box"><strong>Confusion Matrix Trap</strong>On 99% non-fraud data, predicting "not fraud" for everything gives 99% Accuracy and 0% Recall. Always check Precision, Recall &amp; F1.</div>
+        <div class="box"><strong>Bias–Variance</strong>Too simple = High Bias (underfitting). Too complex = High Variance (overfitting). Look for the sweet-spot U-curve minimum.</div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <strong>Live Confusion Matrix &amp; Metric Visual</strong>
+          <label>True Positives (TP = <span id="tpLbl">80</span>)</label>
+          <input id="tpSlider" type="range" min="0" max="100" value="80" />
+          <label>False Positives (FP = <span id="fpLbl">20</span>)</label>
+          <input id="fpSlider" type="range" min="0" max="100" value="20" />
+          <label>False Negatives (FN = <span id="fnLbl">10</span>)</label>
+          <input id="fnSlider" type="range" min="0" max="100" value="10" />
+          <label>True Negatives (TN = <span id="tnLbl">90</span>)</label>
+          <input id="tnSlider" type="range" min="0" max="200" value="90" />
+          <div id="cmVisual" style="margin-top:10px;"></div>
+        </div>
+        <div>
+          <strong>Bias–Variance U-Curve Visual</strong>
+          <label>Model Complexity (<span id="bvLbl">5</span> / 10)</label>
+          <input id="bvSlider" type="range" min="1" max="10" value="5" />
+          <div class="stat" id="bvStats"></div>
+          <canvas id="bvCanvas" width="440" height="240"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 9: Job Interviews & Career Capstones -->
+    <section id="m9" class="panel">
+      <h2>9. Job Interview Drills &amp; Career Capstone Blueprints</h2>
+      <div class="concept-meta">
+        <div class="box"><strong>Capstone 1 — Evaluated RAG App</strong>Build a Q&amp;A bot over PDFs with ChromaDB/FAISS + a 30-question ground-truth eval suite measuring retrieval Recall@3.</div>
+        <div class="box"><strong>Capstone 2 — Tabular ML + Error Analysis</strong>Train XGBoost/LogReg on a messy public dataset, plot SHAP feature importance, and document your top 10 failure cases.</div>
+        <div class="box"><strong>Capstone 3 — Tool-Calling Agent</strong>Build a structured-JSON agent with unit tests, retry logic, and latency/cost logging.</div>
+      </div>
+      <strong>Top AI / ML Interview Questions (Click any card to reveal the senior-level answer)</strong>
+      <div id="iqList" style="margin-top:10px;"></div>
+    </section>
+
     <!-- External Resources -->
     <section id="resources" class="panel">
       <h2>15 Best External Visual &amp; Interactive AI Explainers</h2>
@@ -285,9 +330,9 @@
 
     function updateProgressUI() {
       const p = loadProgress();
-      const stages = ["m1","m2","m3","m4","m5","m6","m7"];
+      const stages = ["m1","m2","m3","m4","m5","m6","m7","m8","m9"];
       const doneCount = stages.filter(s => p[s]).length;
-      document.getElementById("progText").textContent = `${doneCount} / 7 Modules Mastered`;
+      document.getElementById("progText").textContent = `${doneCount} / 9 Modules Mastered`;
       document.querySelectorAll(".stage-btn").forEach(btn => {
         btn.classList.toggle("done", Boolean(p[btn.dataset.stage]));
       });
@@ -477,6 +522,81 @@
         `<div class="step-card"><strong>${s.k}:</strong> ${s.v}</div>`
       ).join("");
     }
+
+    // Stage 8: Confusion Matrix & Bias-Variance
+    function drawCM() {
+      const tp = Number(document.getElementById("tpSlider").value);
+      const fp = Number(document.getElementById("fpSlider").value);
+      const fn = Number(document.getElementById("fnSlider").value);
+      const tn = Number(document.getElementById("tnSlider").value);
+      document.getElementById("tpLbl").textContent = tp;
+      document.getElementById("fpLbl").textContent = fp;
+      document.getElementById("fnLbl").textContent = fn;
+      document.getElementById("tnLbl").textContent = tn;
+      const tot = tp + fp + fn + tn || 1;
+      const acc = (tp + tn) / tot;
+      const prec = (tp + fp) ? tp / (tp + fp) : 0;
+      const rec = (tp + fn) ? tp / (tp + fn) : 0;
+      const f1 = (prec + rec) ? (2 * prec * rec) / (prec + rec) : 0;
+      document.getElementById("cmVisual").innerHTML = `
+        <table class="attn" style="margin-bottom:10px;">
+          <tr><th></th><th>Pred +</th><th>Pred -</th></tr>
+          <tr><th>Actual +</th><td style="background:rgba(52,211,153,0.28);">TP: ${tp}</td><td style="background:rgba(248,113,113,0.28);">FN: ${fn}</td></tr>
+          <tr><th>Actual -</th><td style="background:rgba(251,191,36,0.28);">FP: ${fp}</td><td style="background:rgba(56,189,248,0.25);">TN: ${tn}</td></tr>
+        </table>
+        <div class="stat">Acc: ${(acc*100).toFixed(1)}% | Prec: ${(prec*100).toFixed(1)}% | Recall: ${(rec*100).toFixed(1)}% | F1: ${(f1*100).toFixed(1)}%</div>
+      `;
+    }
+
+    function drawBV() {
+      const c = Number(document.getElementById("bvSlider").value);
+      document.getElementById("bvLbl").textContent = c;
+      const trainErr = Math.max(2, 42 * Math.exp(-0.35 * c));
+      const testErr = trainErr + 1.2 * Math.pow(Math.max(0, c - 4), 1.7) + (c < 4 ? (4 - c) * 5 : 0);
+      const zone = c <= 3 ? "Underfitting (High Bias)" : (c >= 7 ? "Overfitting (High Variance)" : "Sweet Spot (Balanced)");
+      document.getElementById("bvStats").textContent = `Regime: ${zone} | Train Err: ${trainErr.toFixed(1)}% | Test Err: ${testErr.toFixed(1)}%`;
+      const ctx = document.getElementById("bvCanvas").getContext("2d");
+      ctx.clearRect(0, 0, 440, 240);
+      const toX = x => 30 + (x - 1) * 42;
+      const toY = e => 210 - Math.min(e, 55) * 3.3;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let x = 1; x <= 10; x += 0.25) {
+        const te = Math.max(2, 42 * Math.exp(-0.35 * x));
+        x === 1 ? ctx.moveTo(toX(x), toY(te)) : ctx.lineTo(toX(x), toY(te));
+      }
+      ctx.stroke();
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let x = 1; x <= 10; x += 0.25) {
+        const tr = Math.max(2, 42 * Math.exp(-0.35 * x));
+        const ts = tr + 1.2 * Math.pow(Math.max(0, x - 4), 1.7) + (x < 4 ? (4 - x) * 5 : 0);
+        x === 1 ? ctx.moveTo(toX(x), toY(ts)) : ctx.lineTo(toX(x), toY(ts));
+      }
+      ctx.stroke();
+      ctx.fillStyle = "#f87171"; ctx.beginPath(); ctx.arc(toX(c), toY(testErr), 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#9ca3af"; ctx.font = "11px monospace";
+      ctx.fillText("Blue: Train Error  |  Amber: Test Error", 110, 20);
+    }
+
+    // Stage 9: Interview Q&As
+    const INTERVIEW_QS = [
+      ["When should you use RAG vs Fine-Tuning (LoRA)?", "Use RAG for fresh or private facts (daily circulars, user docs). Use LoRA/SFT to teach consistent output format, tone, or domain style."],
+      ["Why is Accuracy misleading on imbalanced datasets?", "If 99% of transactions are valid, predicting 'valid' always scores 99% accuracy while missing 100% of fraud (Recall = 0)."],
+      ["How does GQA (Grouped-Query Attention) save VRAM?", "Multiple Query heads share fewer Key/Value heads, shrinking the KV-cache linearly with context length."],
+      ["Why does ReLU sometimes 'die' during training?", "If a neuron's pre-activation z <= 0 for all samples, its gradient is 0, so weights stop updating."],
+      ["What is the Bias–Variance tradeoff?", "High bias means an overly simple model underfits; high variance means an overly complex model memorizes noise and overfits."],
+      ["Why do LLMs use subword tokenization (BPE) instead of characters or whole words?", "Subwords keep vocabulary size bounded (~32k–128k) while still handling unseen words and shorter sequence lengths than characters."]
+    ];
+    document.getElementById("iqList").innerHTML = INTERVIEW_QS.map(([q, a]) => `
+      <div class="quiz" style="margin-top:8px;">
+        <strong>Q: ${q}</strong>
+        <button class="btn btn-ghost" style="margin-left:8px; padding:3px 9px;" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+        <div style="display:none; margin-top:6px; color:#d1d5db;">${a}</div>
+      </div>
+    `).join("");
+
+    ["tpSlider","fpSlider","fnSlider","tnSlider"].forEach(id => document.getElementById(id).addEventListener("input", drawCM));
+    document.getElementById("bvSlider").addEventListener("input", drawBV);
+    drawCM(); drawBV();
 
     document.getElementById("agentStepBtn").addEventListener("click", () => { if (agentIdx < AGENT_STEPS.length) agentIdx++; drawAgent(); });
     document.getElementById("agentResetBtn").addEventListener("click", () => { agentIdx = 1; drawAgent(); });

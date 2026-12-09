@@ -111,3 +111,18 @@ def rag_chunk_text(text: str, chunk_size: int = 120, overlap: int = 20) -> list[
             break
         start += chunk_size - overlap
     return chunks
+
+
+def classification_metrics(tp: int, fp: int, fn: int, tn: int) -> dict[str, float]:
+    """Compute Accuracy, Precision, Recall, and F1 from confusion matrix counts."""
+    total = tp + fp + fn + tn
+    accuracy = (tp + tn) / total if total else 0.0
+    precision = tp / (tp + fp) if (tp + fp) else 0.0
+    recall = tp / (tp + fn) if (tp + fn) else 0.0
+    f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
+    return {
+        "accuracy": round(accuracy, 4),
+        "precision": round(precision, 4),
+        "recall": round(recall, 4),
+        "f1": round(f1, 4),
+    }

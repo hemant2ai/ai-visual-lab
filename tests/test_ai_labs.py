@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from ai_labs import (
+    classification_metrics,
     cosine_similarity,
     dot_product,
     estimate_vram_gb,
@@ -48,6 +49,13 @@ class TestAIVisualLab(unittest.TestCase):
     def test_rag_chunking(self) -> None:
         chunks = rag_chunk_text("A" * 200, chunk_size=100, overlap=20)
         self.assertEqual(len(chunks), 3)
+
+    def test_classification_metrics(self) -> None:
+        m = classification_metrics(tp=80, fp=20, fn=10, tn=90)
+        self.assertAlmostEqual(m["accuracy"], 0.85, places=4)
+        self.assertAlmostEqual(m["precision"], 0.8, places=4)
+        self.assertAlmostEqual(m["recall"], 0.8889, places=4)
+        self.assertGreater(m["f1"], 0.84)
 
     def test_notebooks_valid_nbformat(self) -> None:
         nb_dir = Path(__file__).resolve().parent.parent / "notebooks"
