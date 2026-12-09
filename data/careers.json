@@ -1,0 +1,59 @@
+{
+  "disclaimer": "Roles, tools, and expectations vary across companies and seniority levels. Completing this curriculum builds foundations; employers evaluate shipped projects and problem-solving.",
+  "pathways": [
+    {
+      "id": "aiml",
+      "title": "AI / ML Engineer",
+      "overview": "Builds, trains, evaluates, and deploys machine learning and deep learning models into production services.",
+      "foundations": ["Python", "Linear Algebra", "Probability & Stats", "SQL"],
+      "tools": ["scikit-learn", "PyTorch", "FastAPI", "Docker", "GitHub Actions"],
+      "projects": ["Tabular Churn Predictor + API", "Fine-Tuned Text Classifier", "Evaluated ML Microservice"],
+      "interview_focus": "Bias-variance tradeoff, data leakage, loss functions, system latency, and model monitoring."
+    },
+    {
+      "id": "ds",
+      "title": "Data Scientist",
+      "overview": "Turns messy business datasets into predictive models, experiments, and actionable product insights.",
+      "foundations": ["SQL", "Statistics & A/B Testing", "Pandas", "Data Visualization"],
+      "tools": ["Pandas", "scikit-learn", "XGBoost", "SHAP", "Jupyter"],
+      "projects": ["Customer Segmentation (K-Means)", "House Price Prediction + Error Analysis", "Fraud Imbalance Study"],
+      "interview_focus": "Experimental design, Precision/Recall tradeoffs, feature importance, and business metrics."
+    },
+    {
+      "id": "genai",
+      "title": "Generative AI Engineer",
+      "overview": "Specializes in adapting, optimizing, and evaluating foundation models (LoRA, quantization, inference).",
+      "foundations": ["Transformers & Attention", "PyTorch", "GPU Memory & Quantization"],
+      "tools": ["Hugging Face", "PEFT / LoRA", "vLLM", "Weights & Biases"],
+      "projects": ["LoRA Domain Adapter", "Quantized Inference Benchmark", "Custom Eval Harness"],
+      "interview_focus": "Attention variants (MHA/GQA), KV-cache math, DPO vs RLHF, and LoRA rank selection."
+    },
+    {
+      "id": "llm",
+      "title": "LLM Application Developer",
+      "overview": "Builds reliable user-facing AI products using RAG, structured outputs, tool calling, and evaluations.",
+      "foundations": ["APIs & JSON", "Embeddings & Vector Search", "Prompt Engineering"],
+      "tools": ["FastAPI / Streamlit", "Chroma / FAISS", "Rerankers", "Eval Suites"],
+      "projects": ["Cited RAG Q&A Assistant", "Compliance Circular Triage Tool", "Controlled Tool-Calling Agent"],
+      "interview_focus": "Chunking & reranking, hallucination mitigation, prompt injection defense, and Recall@K evals."
+    },
+    {
+      "id": "research",
+      "title": "Deep Learning / AI Research Engineer",
+      "overview": "Implements new architectures from papers, runs controlled ablations, and pushes model capabilities.",
+      "foundations": ["Multivariable Calculus", "Linear Algebra", "Probability", "PyTorch Autograd"],
+      "tools": ["PyTorch", "Distributed Training", "Experiment Tracking", "arXiv Papers"],
+      "projects": ["Mini-GPT from Scratch", "Attention Variant Ablation", "Custom Optimizer Study"],
+      "interview_focus": "Deriving gradients by hand, scaling laws, initialization, and paper critique."
+    },
+    {
+      "id": "auto",
+      "title": "AI Product & Automation Specialist",
+      "overview": "Connects AI workflows, APIs, and human-in-the-loop approvals to automate real business operations.",
+      "foundations": ["Workflow Design", "REST APIs", "Cost & Latency Budgeting", "Evals"],
+      "tools": ["Python", "GitHub Actions", "Structured JSON", "Webhooks"],
+      "projects": ["Automated Document Triage Bot", "Daily Feed Classifier + Digest", "Human-in-the-Loop Agent"],
+      "interview_focus": "When to use deterministic workflows vs agents, ROI measurement, and safety guardrails."
+    }
+  ]
+}

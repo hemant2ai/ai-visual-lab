@@ -66,6 +66,21 @@ class TestAIVisualLab(unittest.TestCase):
             self.assertEqual(nb["nbformat"], 4)
             self.assertGreaterEqual(len(nb["cells"]), 2)
 
+    def test_data_schemas_and_modular_assets(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        curriculum = json.loads((root / "data" / "curriculum.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(curriculum["stages"]), 6)
+        assessments = json.loads((root / "data" / "assessments.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(assessments["questions"]), 6)
+        careers = json.loads((root / "data" / "careers.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(careers["pathways"]), 6)
+        projects = json.loads((root / "data" / "projects.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(projects["projects"]), 6)
+        resources = json.loads((root / "data" / "resources.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(resources["resources"]), 12)
+        for rel in ("css/styles.css", "js/state.js", "js/visuals.js", "js/app.js", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md"):
+            self.assertTrue((root / rel).exists(), f"Missing {rel}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,19 @@
+name: Content / Technical Correction
+description: Report a mathematical error, misleading explanation, or broken external link.
+title: "[Fix] "
+labels: ["content-fix"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Stage / Module / File
+      description: e.g. Stage 4, data/curriculum.json, or notebooks/05_self_attention_qk.ipynb
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs correction?
+      description: Explain the inaccuracy and share the primary source or formula.
+    validations:
+      required: true

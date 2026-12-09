@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "level": "Beginner",
+      "title": "Spam / Fraud Classifier with Error Analysis",
+      "problem": "Classify imbalanced text or transaction records without falling into the 99%-accuracy trap.",
+      "tools": ["Python", "Pandas", "scikit-learn"],
+      "rubric": "Leakage-free train/test split, Precision/Recall/F1 table, and top 5 misclassified examples analyzed."
+    },
+    {
+      "level": "Beginner",
+      "title": "Customer Segmentation with K-Means & PCA",
+      "problem": "Group unlabeled customer records into interpretable segments and visualize them in 2D.",
+      "tools": ["NumPy", "Pandas", "scikit-learn", "Matplotlib"],
+      "rubric": "Features scaled before clustering, elbow/silhouette check for K, and plain-English segment profiles."
+    },
+    {
+      "level": "Intermediate",
+      "title": "Evaluated RAG Q&A Assistant",
+      "problem": "Answer questions over local PDF/Markdown docs with grounded citations and zero silent hallucinations.",
+      "tools": ["Python", "Embeddings", "FAISS/Chroma", "Eval Script"],
+      "rubric": "Overlapping chunks with metadata, citation IDs in every answer, and Recall@3 measured on 30+ test Q&As."
+    },
+    {
+      "level": "Intermediate",
+      "title": "Fine-Tuned Domain Text Classifier (LoRA / HF)",
+      "problem": "Adapt a pretrained transformer to classify domain-specific tickets or circulars accurately.",
+      "tools": ["PyTorch", "Hugging Face", "PEFT (LoRA)"],
+      "rubric": "Baseline zero-shot vs fine-tuned F1 comparison and reproducible evaluation script."
+    },
+    {
+      "level": "Advanced",
+      "title": "Controlled Tool-Calling Agent with Tests",
+      "problem": "Execute multi-step tool calls with strict JSON schemas, step limits, and unit-tested failure handling.",
+      "tools": ["Python", "Structured JSON", "unittest", "Cost/Latency Logger"],
+      "rubric": "Bounded max_steps loop, mocked unit tests passing in CI, and per-run token/latency trace."
+    },
+    {
+      "level": "Advanced",
+      "title": "Production RAG + Reranking + Monitoring API",
+      "problem": "Deploy a hybrid-search RAG service behind FastAPI with logging and regression evaluation.",
+      "tools": ["FastAPI", "Docker", "Hybrid Search", "Reranker"],
+      "rubric": "Health endpoint, latency/cost logs, automated eval gate in CI, and clear README."
+    }
+  ]
+}

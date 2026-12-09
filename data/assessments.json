@@ -1,0 +1,70 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "stage": 1,
+      "difficulty": "Beginner",
+      "type": "mcq",
+      "concept": "Dot Product vs Cosine Similarity",
+      "prompt": "Two document vectors point in the exact same direction, but Vector B is 5x longer than Vector A. What happens to their Cosine Similarity?",
+      "options": ["It increases 5x", "It stays 1.0", "It drops to 0.2", "It becomes negative"],
+      "answer": 1,
+      "explanation": "Cosine similarity divides the dot product by ||a||·||b||, normalizing away vector magnitude so only the angle matters."
+    },
+    {
+      "id": "q2",
+      "stage": 2,
+      "difficulty": "Beginner",
+      "type": "mcq",
+      "concept": "Data Leakage & Train/Test Split",
+      "prompt": "Why must StandardScaler.fit() be called ONLY on X_train and never on X_test?",
+      "options": ["To make training faster", "To prevent test distribution statistics from leaking into training", "Because scikit-learn forbids scaling X_test", "To reduce disk storage"],
+      "answer": 1,
+      "explanation": "Fitting on X_test leaks future/unseen distribution info (mean/std) into training, inflating validation metrics artificially."
+    },
+    {
+      "id": "q3",
+      "stage": 2,
+      "difficulty": "Intermediate",
+      "type": "mcq",
+      "concept": "Imbalanced Classification",
+      "prompt": "A fraud classifier predicts 'Not Fraud' on every transaction in a dataset with 1% fraud. What are its Accuracy and Recall?",
+      "options": ["99% Accuracy, 100% Recall", "99% Accuracy, 0% Recall", "1% Accuracy, 99% Recall", "50% Accuracy, 50% Recall"],
+      "answer": 1,
+      "explanation": "It gets 99% of negatives right (TN=99, FP=0) so Accuracy=99%, but catches zero fraud cases (TP=0, FN=1) so Recall=0%."
+    },
+    {
+      "id": "q4",
+      "stage": 3,
+      "difficulty": "Intermediate",
+      "type": "mcq",
+      "concept": "Backpropagation & ReLU",
+      "prompt": "In a 2-layer ReLU network, if pre-activation z₁ is negative for every training example, what happens to dL/dW₁?",
+      "options": ["It explodes toward infinity", "It becomes 0 and W₁ stops updating (Dying ReLU)", "It doubles every epoch", "PyTorch automatically switches to Sigmoid"],
+      "answer": 1,
+      "explanation": "ReLU'(z) = 0 for z <= 0, which zeroes out the backward gradient flowing to W₁."
+    },
+    {
+      "id": "q5",
+      "stage": 4,
+      "difficulty": "Intermediate",
+      "type": "mcq",
+      "concept": "Quantization & Inference VRAM",
+      "prompt": "Which statement about 4-bit model quantization is technically accurate?",
+      "options": ["It reduces total inference VRAM by exactly 4x at all context lengths", "It reduces model weight storage ~4x, while KV-cache and activations still grow with context and batch size", "It eliminates the need for a GPU", "It only works on RNNs"],
+      "answer": 1,
+      "explanation": "4-bit quantization compresses model weights (~0.5 bytes/param instead of 2 bytes/param in FP16), but long contexts still require substantial KV-cache memory."
+    },
+    {
+      "id": "q6",
+      "stage": 5,
+      "difficulty": "Advanced",
+      "type": "mcq",
+      "concept": "Agents vs Workflows",
+      "prompt": "When should you prefer a deterministic Python workflow over an autonomous LLM agent loop?",
+      "options": ["When the exact sequence of steps is known upfront and reliability/cost matter", "Never—autonomous agents are always better", "Only when you have no API key", "When you want higher latency"],
+      "answer": 0,
+      "explanation": "Deterministic pipelines are cheaper, faster, easier to test, and avoid unbounded tool-loop failures when the workflow steps are fixed."
+    }
+  ]
+}

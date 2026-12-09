@@ -1,0 +1,238 @@
+{
+  "stages": [
+    {
+      "id": "stage-1",
+      "number": 1,
+      "level": "Beginner",
+      "title": "AI Foundations",
+      "goal": "Help anyone with zero AI or coding background understand what AI is, intuitive math, and Python basics.",
+      "modules": [
+        {
+          "id": "m1",
+          "title": "Module 1: Introduction to Artificial Intelligence",
+          "outcomes": ["Distinguish AI, ML, Deep Learning, and GenAI", "Recognize rule-based vs learned systems", "Identify AI risks and responsible AI practices"],
+          "simple": "Artificial Intelligence is any software that performs tasks requiring human-like pattern recognition or decision-making. Machine Learning learns rules from data instead of hardcoding if/else trees.",
+          "technical": "AI encompasses symbolic/rule-based systems, statistical ML (optimizing objective functions over features), Deep Learning (hierarchical representation learning), and Generative AI (modeling P(x) or P(x|c)).",
+          "real_world": "Spam filters, medical triage, UPI fraud scoring, and document assistants.",
+          "mistake": "Assuming every 'AI' feature uses an LLM—many production systems use fast rule engines or gradient-boosted trees.",
+          "notebook": "notebooks/00_python_numpy_pandas_ml.ipynb"
+        },
+        {
+          "id": "m2",
+          "title": "Module 2: Mathematics for AI (Intuition First)",
+          "outcomes": ["Interpret vectors as points/directions in space", "Compute dot product & cosine similarity", "Understand gradients as slope for optimization"],
+          "simple": "AI turns words, images, and users into lists of numbers (vectors). Dot product and cosine similarity measure how much two vectors point in the same direction.",
+          "technical": "For vectors a, b ∈ ℝ^d: a·b = ||a|| ||b|| cos(θ). Gradients ∇L(w) point in the direction of steepest ascent; gradient descent steps opposite to ∇L.",
+          "real_world": "Semantic search in RAG and product recommendations.",
+          "mistake": "Confusing dot product (depends on vector length) with cosine similarity (depends only on angle).",
+          "notebook": "notebooks/01_dot_product_and_cosine.ipynb"
+        },
+        {
+          "id": "m3",
+          "title": "Module 3: Python for AI",
+          "outcomes": ["Write Python functions, lists, and dicts", "Manipulate arrays with NumPy & tables with Pandas", "Avoid train/test data leakage"],
+          "simple": "Python is the glue language of AI. NumPy handles fast number grids (vectors/matrices), Pandas handles CSV tables, and Matplotlib draws charts.",
+          "technical": "Vectorized NumPy operations run in compiled C loops. Always split train/test before computing normalization statistics (mean/std) to prevent data leakage.",
+          "real_world": "Cleaning transaction CSVs and preparing features before training.",
+          "mistake": "Fitting StandardScaler on the entire dataset before train_test_split.",
+          "notebook": "notebooks/00_python_numpy_pandas_ml.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "stage-2",
+      "number": 2,
+      "level": "Core",
+      "title": "Classical Machine Learning",
+      "goal": "Learn how machines learn from tabular data, evaluate honestly, and explore RL rewards.",
+      "modules": [
+        {
+          "id": "m4",
+          "title": "Module 4: ML Fundamentals & Evaluation",
+          "outcomes": ["Separate Supervised, Unsupervised, and RL", "Diagnose Overfitting vs Underfitting", "Choose Precision/Recall/F1 over raw Accuracy on imbalanced data"],
+          "simple": "Supervised learning learns from labeled examples. Always test on unseen data—a model that memorizes training data fails in the real world.",
+          "technical": "Expected generalization error decomposes into Bias² + Variance + irreducible noise. On skewed classes, optimize Precision-Recall / F1 / ROC-AUC rather than accuracy.",
+          "real_world": "Fraud detection where 99.5% of transactions are legitimate.",
+          "mistake": "Celebrating 99% accuracy on an imbalanced dataset when Recall is 0%.",
+          "notebook": "notebooks/00_python_numpy_pandas_ml.ipynb"
+        },
+        {
+          "id": "m5",
+          "title": "Module 5: Supervised Learning (Regression, Trees, SVM, KNN)",
+          "outcomes": ["Fit Linear & Logistic Regression", "Compare Decision Trees, Random Forests, and Gradient Boosting", "Interpret classification boundaries"],
+          "simple": "Regression predicts a number (house price); Classification picks a category (spam vs ham). Trees split data with yes/no questions; ensembles combine many trees.",
+          "technical": "OLS minimizes MSE; Logistic Regression minimizes binary cross-entropy. Gradient Boosting (XGBoost/LightGBM) sequentially fits residuals and dominates tabular benchmarks.",
+          "real_world": "Credit risk scoring, churn prediction, and pricing models.",
+          "mistake": "Using deep neural nets on small 5,000-row tabular CSVs where tree ensembles perform better and faster.",
+          "notebook": "notebooks/00_python_numpy_pandas_ml.ipynb"
+        },
+        {
+          "id": "m6",
+          "title": "Module 6: Unsupervised Learning (K-Means, PCA, Anomalies)",
+          "outcomes": ["Group unlabeled data with K-Means", "Understand dimensionality reduction (PCA)", "Spot outliers with anomaly detection"],
+          "simple": "When you have no labels, K-Means groups similar customers together by iteratively moving cluster centers (centroids).",
+          "technical": "K-Means minimizes within-cluster sum of squares via alternating assignment and centroid updates; PCA projects onto orthogonal eigenvectors of maximum variance.",
+          "real_world": "Customer segmentation and compressing high-dimensional embeddings for 2D plotting.",
+          "mistake": "Running K-Means without scaling features with very different units (e.g., age vs income).",
+          "notebook": "notebooks/01_dot_product_and_cosine.ipynb"
+        },
+        {
+          "id": "m7",
+          "title": "Module 7: Reinforcement Learning (Grid-World & Q-Learning)",
+          "outcomes": ["Define Agent, State, Action, Reward, and Policy", "Balance Exploration vs Exploitation", "Observe Q-values converging in a Grid-World"],
+          "simple": "In Reinforcement Learning, an agent tries actions in an environment, earns rewards or penalties, and learns a policy that maximizes total future reward.",
+          "technical": "Tabular Q-learning updates Q(s,a) ← Q(s,a) + α[r + γ max_a' Q(s',a') - Q(s,a)] using an ε-greedy exploration schedule.",
+          "real_world": "Game playing, robotics control, and dynamic routing.",
+          "mistake": "Setting exploration ε = 0 too early so the agent gets stuck in a suboptimal path.",
+          "notebook": "notebooks/03_gradient_descent.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "stage-3",
+      "number": 3,
+      "level": "Neural Nets",
+      "title": "Deep Learning",
+      "goal": "Understand neural networks, backpropagation, architectures, and PyTorch training loops.",
+      "modules": [
+        {
+          "id": "m8",
+          "title": "Module 8: Neural Networks & Backpropagation",
+          "outcomes": ["Trace forward pass: z = Wx + b -> activation", "Apply chain rule in backpropagation", "Diagnose Dying ReLU and exploding learning rates"],
+          "simple": "A neural net stacks simple weighted sums followed by non-linear activations. Backpropagation sends error signals backward so every weight nudges in the right direction.",
+          "technical": "Backpropagation applies reverse-mode autodiff: ∂L/∂W₁ = xᵀ ((∂L/∂ŷ · W₂ᵀ) ⊙ σ'(z₁)). If z₁ ≤ 0 under ReLU, σ'(z₁)=0 and gradients vanish.",
+          "real_world": "Image recognition, speech models, and transformer feed-forward blocks.",
+          "mistake": "Using too large a learning rate or forgetting non-linear activations (which collapses multi-layer nets into a single linear layer).",
+          "notebook": "notebooks/04_backpropagation_2layer.ipynb"
+        },
+        {
+          "id": "m9",
+          "title": "Module 9: Deep Learning Architectures (MLP, CNN, RNN, Attention)",
+          "outcomes": ["Match data types to architectures (tabular, image, sequence)", "Understand weight sharing in CNNs", "See why Attention replaced RNNs for long sequences"],
+          "simple": "CNNs slide small filters over images to detect edges and shapes. RNNs read text one word at a time. Attention lets every word look at every other word in parallel.",
+          "technical": "CNNs enforce translation equivariance via local receptive fields; RNNs suffer sequential O(T) bottlenecks and vanishing gradients, which parallel Self-Attention resolves.",
+          "real_world": "Medical imaging (CNN) and modern foundation models (Transformers).",
+          "mistake": "Assuming RNNs are completely obsolete—recurrent/state-space ideas still inspire linear-time sequence models.",
+          "notebook": "notebooks/05_self_attention_qk.ipynb"
+        },
+        {
+          "id": "m10",
+          "title": "Module 10: PyTorch & Training Loops",
+          "outcomes": ["Write a clean PyTorch nn.Module", "Implement zero_grad -> backward -> step", "Save and load trained checkpoints"],
+          "simple": "PyTorch automates the calculus (autograd) for you. Every training step follows 4 lines: clear old gradients, compute loss, backpropagate, and update weights.",
+          "technical": "Always call optimizer.zero_grad() before loss.backward() because PyTorch accumulates .grad tensors by default across batches.",
+          "real_world": "Training custom vision, audio, and fine-tuned NLP models.",
+          "mistake": "Forgetting model.eval() and torch.no_grad() during validation/inference.",
+          "notebook": "notebooks/09_pytorch_and_hf_quickstart.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "stage-4",
+      "number": 4,
+      "level": "Modern AI",
+      "title": "Generative AI & LLMs",
+      "goal": "Master tokenization, self-attention, prompting, LoRA fine-tuning, and inference memory.",
+      "modules": [
+        {
+          "id": "m11",
+          "title": "Module 11: NLP & Subword Tokenization (BPE)",
+          "outcomes": ["See how BPE splits rare words into subwords", "Estimate API token counts and cost", "Understand why character-counting fails on subword tokens"],
+          "simple": "LLMs do not read letters or whole words—they split text into frequent chunks (tokens). Common words are 1 token; rare words or non-English scripts split into many tokens.",
+          "technical": "Byte-Pair Encoding (BPE) iteratively merges the most frequent adjacent byte/character pairs to build a fixed vocabulary (typically 32k–128k tokens).",
+          "real_world": "Calculating LLM API budgets and context-window limits.",
+          "mistake": "Assuming 1 word = 1 token across English, code, and Indian languages.",
+          "notebook": "notebooks/02_softmax_and_temperature.ipynb"
+        },
+        {
+          "id": "m12",
+          "title": "Module 12: Transformers, Attention, Pretraining & Alignment",
+          "outcomes": ["Trace Q·Kᵀ -> Mask -> Softmax -> V", "Compare Pretraining, SFT, RLHF, and DPO", "Understand Temperature, Top-K, and Top-P sampling"],
+          "simple": "Attention lets each token ask a Query, match against other tokens' Keys, and blend their Values. Models first learn language via Pretraining, learn Q&A via SFT, and align preferences via RLHF or DPO.",
+          "technical": "Scaled dot-product attention computes softmax(QKᵀ / √d_k)V. RLHF (reward model + PPO) and DPO (direct preference loss) are alternative or complementary post-SFT alignment paths.",
+          "real_world": "ChatGPT, Claude, Gemini, and Llama-3.",
+          "mistake": "Assuming RLHF and DPO are both mandatory sequential steps—DPO is often used as a simpler alternative to RLHF.",
+          "notebook": "notebooks/05_self_attention_qk.ipynb"
+        },
+        {
+          "id": "m13",
+          "title": "Module 13: Prompt Engineering & Structured Outputs",
+          "outcomes": ["Compare zero-shot, few-shot, and JSON schema prompting", "Design defensive prompts against prompt injection", "Build deterministic prompt templates"],
+          "simple": "Clear instructions, 2–3 examples (few-shot), and strict JSON output schemas turn unpredictable text generation into reliable software building blocks.",
+          "technical": "Constrain outputs via JSON schemas/enum decoding, separate untrusted user data from system instructions, and evaluate prompt changes against regression fixtures.",
+          "real_world": "Extracting structured invoices, classifying regulatory circulars, and routing support tickets.",
+          "mistake": "Trusting prompt wording alone to prevent prompt injection without schema/permission boundaries.",
+          "notebook": "notebooks/02_softmax_and_temperature.ipynb"
+        },
+        {
+          "id": "m14",
+          "title": "Module 14: LoRA Fine-Tuning & Quantization VRAM",
+          "outcomes": ["Calculate LoRA trainable parameter savings", "Distinguish weight storage vs KV-cache VRAM", "Know when to combine RAG and LoRA"],
+          "simple": "Instead of updating billions of weights, LoRA trains tiny low-rank adapter matrices. 4-bit quantization shrinks model weight storage ~4×, though KV-cache still grows with context length.",
+          "technical": "LoRA freezes W ∈ ℝ^(d×d) and learns ΔW = BA where B ∈ ℝ^(d×r), A ∈ ℝ^(r×d), r ≪ d. Total inference VRAM = Weights + FP16 KV-Cache + Activations.",
+          "real_world": "Running 7B–70B models on consumer or single-node GPUs.",
+          "mistake": "Claiming 4-bit quantization cuts total inference VRAM by 4× regardless of context length.",
+          "notebook": "notebooks/06_kv_cache_and_vram.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "stage-5",
+      "number": 5,
+      "level": "Production",
+      "title": "Building Real AI Applications",
+      "goal": "Design production RAG pipelines, controlled AI agents, APIs, and evaluation suites.",
+      "modules": [
+        {
+          "id": "m15",
+          "title": "Module 15: AI Dev Toolkit (Git, REST APIs, FastAPI, Docker)",
+          "outcomes": ["Expose models behind clean FastAPI/REST endpoints", "Manage secrets via environment variables", "Package apps reproducibly with Git & Docker"],
+          "simple": "A notebook is not a product. Wrap your model or LLM workflow in a typed API with health checks, environment variables for keys, and automated tests.",
+          "technical": "Use FastAPI + Pydantic for request/response validation, structured logging for latency/token cost, and GitHub Actions CI for regression tests.",
+          "real_world": "Deploying internal copilots and ML microservices.",
+          "mistake": "Hardcoding API keys in notebooks or committing __pycache__ and .env files.",
+          "notebook": "notebooks/09_pytorch_and_hf_quickstart.ipynb"
+        },
+        {
+          "id": "m16",
+          "title": "Module 16: Embeddings, Vector Search & RAG",
+          "outcomes": ["Build chunking + overlap + metadata filtering", "Improve retrieval with hybrid search & reranking", "Enforce grounded citations and measure Recall@K"],
+          "simple": "RAG splits documents into searchable chunks, retrieves the most relevant passages (plus optional reranking), and passes them with citations to the LLM.",
+          "technical": "Production RAG combines dense embeddings + BM25 lexical search, cross-encoder reranking, context-window budgeting, citation verification, and Recall@K evals.",
+          "real_world": "Legal, compliance, and enterprise knowledge assistants.",
+          "mistake": "Treating RAG as 'just chunking + top-k' without reranking, citations, or retrieval evaluation.",
+          "notebook": "notebooks/08_rag_chunking_and_retrieval.ipynb"
+        },
+        {
+          "id": "m17",
+          "title": "Module 17: AI Agents, Tool Calling & Evaluations",
+          "outcomes": ["Implement bounded ReAct tool loops with max_steps", "Choose simple deterministic workflows over autonomous agents when appropriate", "Build evals starting at 20–50 cases and scaling with risk"],
+          "simple": "An agent lets an LLM call tools in a loop (Thought → Tool → Observation). Always add step limits, human approval for risky actions, and evals.",
+          "technical": "Prefer deterministic DAG workflows when steps are known; reserve autonomous loops for open-ended routing. Start with 20–50 labeled smoke-test evals and scale with domain risk.",
+          "real_world": "Customer support triage, code assistants, and research automation.",
+          "mistake": "Using an autonomous agent loop for a fixed 3-step pipeline where plain Python is faster, cheaper, and 100% reliable.",
+          "notebook": "notebooks/08_rag_chunking_and_retrieval.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "stage-6",
+      "number": 6,
+      "level": "Job-Ready",
+      "title": "Career Explorer, Portfolio & Continuous Upskilling",
+      "goal": "Turn skills into role-specific portfolios, interview readiness, and continuous learning habits.",
+      "modules": [
+        {
+          "id": "m18",
+          "title": "Module 18: Career Pathways, Capstones, Interviews & AI Updates",
+          "outcomes": ["Pick a target AI role and skill map", "Ship evaluated portfolio projects with rubrics", "Separate evergreen foundations from fast-moving AI updates"],
+          "simple": "Completing tutorials alone does not make you job-ready. Pick one role track, ship 2 evaluated GitHub projects with clear READMEs, and keep updating your skills.",
+          "technical": "Employers evaluate reproducible code, error analysis, test suites, and clear tradeoffs (RAG vs LoRA, latency vs accuracy, cost vs quality).",
+          "real_world": "Preparing for AI/ML Engineer, Data Scientist, and GenAI Developer interviews.",
+          "mistake": "Building 10 thin API-wrapper demos instead of 2 deeply evaluated projects.",
+          "notebook": "capstones/README.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "updates": [
+    {
+      "category": "Evergreen Foundations",
+      "priority": "Essential",
+      "title": "Linear Algebra, Probability, Bias-Variance & Backprop",
+      "what_changed": "Unchanged for decades—every modern architecture still relies on matrix multiplication, softmax, and gradient descent.",
+      "study_first": "Stages 1–3 and Notebooks 00–04.",
+      "who": "All beginners and career switchers."
+    },
+    {
+      "category": "AI Infrastructure & Inference",
+      "priority": "Essential for GenAI Roles",
+      "title": "Grouped-Query Attention (GQA) & KV-Cache Quantization",
+      "what_changed": "Modern open-weight models share Key/Value heads across Query heads to cut long-context VRAM overhead.",
+      "study_first": "Stage 4 Attention & VRAM Lab + Modular LLM Inference Handbook.",
+      "who": "GenAI Engineers and ML Engineers."
+    },
+    {
+      "category": "Post-Training & Alignment",
+      "priority": "High Value",
+      "title": "Direct Preference Optimization (DPO) & Reasoning Post-Training",
+      "what_changed": "DPO simplifies preference alignment after SFT without training a separate reward model, complementing RLHF.",
+      "study_first": "Stage 4 Training & Alignment + Hugging Face LLM Course.",
+      "who": "GenAI Engineers and Research Engineers."
+    },
+    {
+      "category": "RAG & Agentic Systems",
+      "priority": "Essential for App Builders",
+      "title": "Hybrid Retrieval, Reranking & Regression Evals",
+      "what_changed": "Production teams moved beyond naive vector-only RAG toward hybrid search + rerankers + automated citation evals.",
+      "study_first": "Stage 5 RAG & Agent Lab + Capstone Project 2.",
+      "who": "LLM Application Developers and AI Product Builders."
+    }
+  ]
+}
