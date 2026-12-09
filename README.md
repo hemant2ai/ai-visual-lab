@@ -5,34 +5,32 @@
 
 > **Interactive Workbench:** https://hemant2ai.github.io/ai-visual-lab/
 
-**Learn the entire modern AI stack visually from one place** — from vectors and backpropagation to tokenization, self-attention, LoRA fine-tuning, KV-cache VRAM sizing, RAG chunking, and AI agent loops.
+**Understand AI. Experiment with AI. Build with AI. Grow with AI.**  
+A progressive **6-stage visual learning platform** taking learners from zero background to Classical ML, Deep Learning, LLMs, Production AI Apps, and Career Readiness.
 
 ---
 
-## Why This Exists (Product & Learning Design)
+## 6-Stage Progressive Learning Path
 
-Most AI learning repos fail for one of two reasons: they are either **passive link dumps** (you read and forget) or **heavy framework tutorials** (500 lines of PyTorch hide the core idea). **ai-visual-lab** solves this by pairing:
-1. **7 Interactive Visual Stages (`index.html`)** — Every stage explains the **Intuition**, **Business/Product Impact** (cost, latency, VRAM, hallucinations), and **Common Misconception** alongside a live browser simulator.
-2. **8 Runnable Python Notebooks (`notebooks/`)** — Self-contained NumPy/Matplotlib notebooks with *"Predict before you run"* prompts.
-3. **15 Curated External Explainers** — Mapped directly inside the portal for deeper visual study.
+| Stage | Level | What You Learn & Experiment With |
+| :--- | :--- | :--- |
+| **Stage 1 — AI Foundations** | Beginner | AI vs ML vs DL vs GenAI, Vectors, Dot Product & Cosine Similarity |
+| **Stage 2 — Python & Classical ML** | Core | Python/NumPy/Pandas/SQL, Train/Val/Test, Linear Regression, K-Means, Confusion Matrix, Bias–Variance |
+| **Stage 3 — Deep Learning** | Neural Nets | Gradient Descent, Backpropagation & Chain Rule, Dying ReLU, PyTorch |
+| **Stage 4 — Generative AI & LLMs** | Modern AI | BPE Tokenization, Self-Attention (`Q·Kᵀ`), Pretraining / SFT / RLHF-DPO, LoRA, Sampling & 4-bit Weight VRAM |
+| **Stage 5 — Building Real AI Apps** | Production | RAG (chunking, retrieval quality, reranking, citations), ReAct Tool-Calling Agents, Evals |
+| **Stage 6 — Career & Upskilling** | Job-Ready | Personalised Path Generator, 5 AI Career Role Maps, Interview Drills, Foundations/Modern/Emerging tracker |
 
-## 9-Stage Visual Learning, Exam & Career Roadmap
+## Four Pillars
 
-| Stage | Concept | Live Visual Lab | Python Notebook |
-| :--- | :--- | :--- | :--- |
-| **1** | Vectors, Cosine & Gradient Descent | 2D Vector + Loss Curve | `01_dot_product_and_cosine.ipynb`, `03_gradient_descent.ipynb` |
-| **2** | Neural Nets & Backprop | Dying ReLU & Chain Rule | `04_backpropagation_2layer.ipynb` |
-| **3** | BPE Tokenization & Cost | Live Subword Cost Calculator | — |
-| **4** | Transformers & Attention | `Q·Kᵀ` Causal Mask Heatmap | `05_self_attention_qk.ipynb` |
-| **5** | Training & LoRA Fine-Tuning | LoRA Rank Parameter Savings | `07_lora_and_finetuning.ipynb` |
-| **6** | Inference, Sampling & VRAM | Softmax + KV-Cache Calculator | `02_softmax_and_temperature.ipynb`, `06_kv_cache_and_vram.ipynb` |
-| **7** | RAG, Agents & Evals | Chunk Overlap + ReAct Stepper | `08_rag_chunking_and_retrieval.ipynb` |
-| **8** | Classical ML & Exam Metrics | Confusion Matrix + Bias–Variance U-Curve | `ai_labs.py` (`classification_metrics`) |
-| **9** | Job Interviews & Capstones | Top AI Interview Q&As + 3 Capstone Blueprints | — |
+1. **Understand** — Visual explanations from first principles with accurate technical boundaries.
+2. **Experiment** — Live browser `<canvas>` simulators and *"Solve It"* challenges.
+3. **Build** — 8 runnable Python/NumPy notebooks (`notebooks/01`–`08`) with *"Predict before you run"* prompts.
+4. **Grow** — Role-specific career paths, interview Q&As, and continuous upskilling guidance.
 
 ## Known Limits
 
-- Interactive labs and notebooks use simplified toy dimensions (2–4D vectors, 4-token attention, character-level RAG chunks, GQA-8 VRAM approximation) to make core AI mechanisms transparent rather than to benchmark production models.
+- Interactive simulators use small toy dimensions (2–4D vectors, 4-token attention, GQA-8 VRAM approximation) to make mechanisms transparent rather than benchmark production workloads.
 
 ## Local Setup & Tests
 

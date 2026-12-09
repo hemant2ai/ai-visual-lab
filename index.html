@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Visual Lab — Learn Modern AI Visually From Scratch</title>
+  <title>AI Visual Lab — Understand, Experiment, Build &amp; Grow with AI</title>
   <style>
     :root {
       --bg: #090e1a;
@@ -26,7 +26,7 @@
     header h1 { margin: 0 0 4px; font-size: 1.85rem; }
     header p { margin: 0; color: var(--muted); }
     .progress-bar { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-bottom: 18px; }
     .stage-btn {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       border-radius: 10px; padding: 10px; text-align: left; cursor: pointer; font-size: 0.84rem;
@@ -41,32 +41,33 @@
     .box strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
     @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
-    canvas { width: 100%; max-width: 460px; height: 300px; background: #020617; border: 1px solid var(--border); border-radius: 10px; display: block; }
+    canvas { width: 100%; max-width: 460px; height: 260px; background: #020617; border: 1px solid var(--border); border-radius: 10px; display: block; }
     label { display: block; margin: 10px 0 4px; font-size: 0.86rem; color: var(--muted); }
-    input[type="range"], input[type="text"], textarea, select { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-family: inherit; }
+    input[type="range"], input[type="text"], select { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-family: inherit; }
     .btn { background: var(--accent); color: #082f49; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; font-size: 0.86rem; text-decoration: none; display: inline-block; }
     .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .stat { font-family: var(--mono); font-size: 0.96rem; color: var(--green); margin: 10px 0; }
+    .stat { font-family: var(--mono); font-size: 0.94rem; color: var(--green); margin: 10px 0; }
     .tok-pill { display: inline-block; padding: 3px 7px; margin: 3px; border-radius: 6px; font-family: var(--mono); font-size: 0.82rem; border: 1px solid var(--border); }
     .bar-row { display: grid; grid-template-columns: 70px 1fr 60px; gap: 10px; align-items: center; margin: 7px 0; font-family: var(--mono); font-size: 0.84rem; }
     .bar-bg { background: var(--surface); height: 16px; border-radius: 999px; overflow: hidden; }
     .bar-fill { background: var(--green); height: 100%; }
     table.attn { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.84rem; }
     table.attn th, table.attn td { border: 1px solid var(--border); padding: 9px; text-align: center; }
-    .quiz { margin-top: 16px; background: rgba(251, 191, 36, 0.08); border-left: 3px solid var(--amber); padding: 12px; border-radius: 6px; font-size: 0.88rem; }
+    .quiz { margin-top: 12px; background: rgba(251, 191, 36, 0.08); border-left: 3px solid var(--amber); padding: 11px 12px; border-radius: 6px; font-size: 0.87rem; }
     .chunk-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin: 6px 0; font-family: var(--mono); font-size: 0.8rem; }
     .step-card { background: var(--surface); border-left: 3px solid var(--purple); padding: 9px 12px; border-radius: 6px; margin: 7px 0; font-size: 0.86rem; }
     .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
     .res-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.85rem; }
     .res-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    hr.sep { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <h1>AI Visual Lab — Full-Stack AI Mastery</h1>
-        <p>Understand modern AI visually from first principles: math, neural nets, tokens, attention, LoRA, inference, RAG &amp; agents.</p>
+        <h1>AI Visual Lab</h1>
+        <p><strong>Understand AI. Experiment with AI. Build with AI. Grow with AI.</strong> — A 6-stage progressive path from zero to job-ready.</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-ghost" type="button" onclick="openStage('resources')">15 External Explainers</button>
@@ -75,29 +76,26 @@
     </header>
 
     <div class="progress-bar">
-      <div><strong>Learning Roadmap Progress:</strong> <span id="progText">0 / 9 Modules Mastered</span> (saved in browser)</div>
-      <button id="markMasteredBtn" class="btn" type="button">Mark Current Module Mastered ✓</button>
+      <div><strong>Progressive Path:</strong> <span id="progText">0 / 6 Stages Completed</span> (saved in browser)</div>
+      <button id="markMasteredBtn" class="btn" type="button">Mark Current Stage Complete ✓</button>
     </div>
 
     <div class="roadmap" id="roadmapNav">
-      <button class="stage-btn active" data-stage="m1"><span>Stage 1</span><strong>Vectors &amp; Loss</strong></button>
-      <button class="stage-btn" data-stage="m2"><span>Stage 2</span><strong>Neural Nets &amp; Backprop</strong></button>
-      <button class="stage-btn" data-stage="m3"><span>Stage 3</span><strong>Tokens &amp; Cost</strong></button>
-      <button class="stage-btn" data-stage="m4"><span>Stage 4</span><strong>Self-Attention</strong></button>
-      <button class="stage-btn" data-stage="m5"><span>Stage 5</span><strong>Training &amp; LoRA</strong></button>
-      <button class="stage-btn" data-stage="m6"><span>Stage 6</span><strong>Sampling &amp; VRAM</strong></button>
-      <button class="stage-btn" data-stage="m7"><span>Stage 7</span><strong>RAG &amp; AI Agents</strong></button>
-      <button class="stage-btn" data-stage="m8"><span>Stage 8</span><strong>Exam &amp; Classical ML</strong></button>
-      <button class="stage-btn" data-stage="m9"><span>Stage 9</span><strong>Interviews &amp; Capstones</strong></button>
+      <button class="stage-btn active" data-stage="s1"><span>Stage 1 · Beginner</span><strong>AI Foundations</strong></button>
+      <button class="stage-btn" data-stage="s2"><span>Stage 2 · Core</span><strong>Python &amp; Classical ML</strong></button>
+      <button class="stage-btn" data-stage="s3"><span>Stage 3 · Neural Nets</span><strong>Deep Learning</strong></button>
+      <button class="stage-btn" data-stage="s4"><span>Stage 4 · Modern AI</span><strong>GenAI &amp; LLMs</strong></button>
+      <button class="stage-btn" data-stage="s5"><span>Stage 5 · Production</span><strong>Build Real AI Apps</strong></button>
+      <button class="stage-btn" data-stage="s6"><span>Stage 6 · Job-Ready</span><strong>Career &amp; Upskilling</strong></button>
     </div>
 
-    <!-- Stage 1 -->
-    <section id="m1" class="panel active">
-      <h2>1. Vectors, Cosine Similarity &amp; Gradient Descent</h2>
+    <!-- Stage 1: AI Foundations -->
+    <section id="s1" class="panel active">
+      <h2>Stage 1 — AI Foundations (Zero to Intuition)</h2>
       <div class="concept-meta">
-        <div class="box"><strong>Intuition</strong>AI represents words, images, and users as arrows (vectors). Similar meanings point in the same direction.</div>
-        <div class="box"><strong>Product &amp; Business Impact</strong>Vector search (RAG) and recommendation engines rely on cosine similarity; learning rate controls whether training converges or wastes GPU budget.</div>
-        <div class="box"><strong>Common Misconception</strong>"Longer vectors have higher cosine similarity." False — cosine ignores length and measures only the angle.</div>
+        <div class="box"><strong>AI vs ML vs DL vs GenAI</strong><strong>AI</strong> (umbrella) ⊃ <strong>ML</strong> (learns patterns from data) ⊃ <strong>Deep Learning</strong> (multi-layer neural nets) ⊃ <strong>GenAI</strong> (models that create text/images/code).</div>
+        <div class="box"><strong>Vectors &amp; Probability</strong>AI represents words, images, and users as lists of numbers (vectors). Similar meanings point in the same direction.</div>
+        <div class="box"><strong>Common Misconception</strong>"Longer vectors have higher cosine similarity." False — cosine ignores vector length and measures only the angle.</div>
       </div>
       <div class="grid-2">
         <div>
@@ -107,139 +105,142 @@
           <label>Vector B Length (<span id="bMagLbl">1.5</span>)</label>
           <input id="bMag" type="range" min="0.5" max="2.5" step="0.1" value="1.5" />
           <div class="stat" id="vecStats"></div>
-          <canvas id="vecCanvas" width="440" height="260"></canvas>
         </div>
+        <canvas id="vecCanvas" width="440" height="250"></canvas>
+      </div>
+      <div class="quiz">
+        <strong>Check Yourself:</strong> What is the dot product at 90°?
+        <button class="btn btn-ghost" style="margin-left:8px; padding:3px 9px;" onclick="this.nextElementSibling.style.display='inline'">Reveal</button>
+        <span style="display:none;"> <code>0.0</code> (perpendicular vectors share zero projection).</span>
+      </div>
+    </section>
+
+    <!-- Stage 2: Python & Classical ML -->
+    <section id="s2" class="panel">
+      <h2>Stage 2 — Python, Classical ML &amp; Model Evaluation</h2>
+      <div class="concept-meta">
+        <div class="box"><strong>Dev Stack Before LLMs</strong>Learn <strong>Python</strong>, <strong>NumPy/Pandas</strong>, <strong>SQL</strong>, <strong>Train/Val/Test splits</strong>, and <strong>scikit-learn</strong> (Linear/Logistic Regression, Trees, K-Means).</div>
+        <div class="box"><strong>Bias–Variance &amp; Overfitting</strong>Too simple = High Bias (underfitting). Too complex = High Variance (memorizing training noise). Always evaluate on held-out test data.</div>
+        <div class="box"><strong>Confusion Matrix Trap</strong>On 99% non-fraud data, predicting "not fraud" gives 99% Accuracy and 0% Recall. Measure Precision, Recall &amp; F1.</div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <strong>Confusion Matrix Simulator</strong>
+          <label>TP (<span id="tpLbl">80</span>) · FP (<span id="fpLbl">20</span>) · FN (<span id="fnLbl">10</span>) · TN (<span id="tnLbl">90</span>)</label>
+          <input id="tpSlider" type="range" min="0" max="100" value="80" />
+          <input id="fpSlider" type="range" min="0" max="100" value="20" />
+          <input id="fnSlider" type="range" min="0" max="100" value="10" />
+          <input id="tnSlider" type="range" min="0" max="200" value="90" />
+          <div id="cmVisual" style="margin-top:8px;"></div>
+          <div id="cmChallenge" class="quiz"><strong>Challenge (Accuracy Trap):</strong> Achieve <code>Accuracy ≥ 85%</code> while <code>Recall ≤ 10%</code>. <span id="cmChallengeStatus">Pending</span></div>
+        </div>
+        <div>
+          <strong>Bias–Variance U-Curve</strong>
+          <label>Model Complexity (<span id="bvLbl">5</span> / 10)</label>
+          <input id="bvSlider" type="range" min="1" max="10" value="5" />
+          <div class="stat" id="bvStats"></div>
+          <canvas id="bvCanvas" width="440" height="230"></canvas>
+        </div>
+      </div>
+      <hr class="sep" />
+      <strong>Classical ML Sandbox: Linear Regression &amp; K-Means Clustering</strong>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+        <button id="mlRegBtn" class="btn" type="button">Fit Linear Regression</button>
+        <button id="mlKmeansBtn" class="btn btn-ghost" type="button">Step K-Means Centroids</button>
+        <button id="mlResetBtn" class="btn btn-ghost" type="button">Reset Points</button>
+      </div>
+      <canvas id="mlCanvas" width="640" height="220" style="max-width:640px;"></canvas>
+    </section>
+
+    <!-- Stage 3: Deep Learning -->
+    <section id="s3" class="panel">
+      <h2>Stage 3 — Deep Learning: Gradient Descent, Backprop &amp; PyTorch</h2>
+      <div class="concept-meta">
+        <div class="box"><strong>Gradient Descent</strong>Minimizes loss step-by-step using derivatives. Too high a learning rate causes weights to overshoot and diverge.</div>
+        <div class="box"><strong>Backpropagation &amp; Chain Rule</strong>Sends loss blame backward from output to earlier layers. Dead activations (like negative ReLU) zero out upstream gradients.</div>
+        <div class="box"><strong>Next Tool to Learn</strong><strong>PyTorch</strong> (<code>nn.Module</code>, autograd, DataLoader) + Embeddings + CNNs/RNNs.</div>
+      </div>
+      <div class="grid-2">
         <div>
           <label>Gradient Descent Learning Rate on <code>L(w)=w²</code> (<span id="lrLbl">0.18</span>)</label>
           <input id="lrSlider" type="range" min="0.02" max="1.15" step="0.01" value="0.18" />
           <div class="stat" id="gdStats"></div>
-          <canvas id="gdCanvas" width="440" height="260"></canvas>
+          <canvas id="gdCanvas" width="440" height="230"></canvas>
         </div>
-      </div>
-      <div class="quiz">
-        <strong>Check Yourself:</strong> Why does <code>lr = 1.05</code> explode?
-        <button class="btn btn-ghost" style="margin-left:8px; padding:3px 9px;" onclick="this.nextElementSibling.style.display='inline'">Reveal</button>
-        <span style="display:none;"> Because each step overshoots 0 further than where it started (|1 - 2×1.05| = 1.1 &gt; 1).</span>
-      </div>
-    </section>
-
-    <!-- Stage 2 -->
-    <section id="m2" class="panel">
-      <h2>2. Neural Networks &amp; Backpropagation (Chain Rule)</h2>
-      <div class="concept-meta">
-        <div class="box"><strong>Intuition</strong>Forward pass makes a prediction and measures error. Backward pass sends blame from output back to every weight via the chain rule.</div>
-        <div class="box"><strong>Product &amp; Business Impact</strong>If gradients vanish (e.g. dead ReLU or bad initialization), deeper layers stop learning even after hours of GPU compute.</div>
-        <div class="box"><strong>Common Misconception</strong>"Backprop updates weights independently." False — Layer 1's gradient depends directly on Layer 2's weights.</div>
-      </div>
-      <div class="grid-2">
         <div>
-          <label>Input x (<span id="nnXLbl">1.0</span>)</label>
+          <label>2-Layer Net: Input x (<span id="nnXLbl">1.0</span>) · W₁ (<span id="nnW1Lbl">0.8</span>) · W₂ (<span id="nnW2Lbl">0.7</span>)</label>
           <input id="nnX" type="range" min="-2" max="2" step="0.1" value="1.0" />
-          <label>Layer 1 Weight W₁ (<span id="nnW1Lbl">0.8</span>)</label>
           <input id="nnW1" type="range" min="-2" max="2" step="0.1" value="0.8" />
-          <label>Layer 2 Weight W₂ (<span id="nnW2Lbl">0.7</span>)</label>
           <input id="nnW2" type="range" min="-2" max="2" step="0.1" value="0.7" />
-          <label><input id="nnRelu" type="checkbox" checked /> Enable ReLU Activation (sets negative z₁ to 0)</label>
-        </div>
-        <div>
+          <label><input id="nnRelu" type="checkbox" checked /> Enable ReLU Activation</label>
           <div class="stat" id="nnOut"></div>
-          <canvas id="nnCanvas" width="440" height="220"></canvas>
-          <div id="nnChallenge" class="quiz" style="margin-top:10px;"><strong>Challenge:</strong> Trigger the Dying ReLU bug (<code>a₁ = 0</code> and <code>dL/dW₁ = 0</code> with ReLU ON). <span id="nnChallengeStatus">Pending</span></div>
+          <canvas id="nnCanvas" width="440" height="210"></canvas>
+          <div id="nnChallenge" class="quiz"><strong>Challenge:</strong> Trigger Dying ReLU (<code>a₁ = 0</code> and <code>dL/dW₁ = 0</code>). <span id="nnChallengeStatus">Pending</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Stage 3 -->
-    <section id="m3" class="panel">
-      <h2>3. Tokenization (BPE Subwords) &amp; API Economics</h2>
+    <!-- Stage 4: Generative AI & LLMs -->
+    <section id="s4" class="panel">
+      <h2>Stage 4 — Generative AI &amp; LLMs (Tokens, Attention, LoRA &amp; Inference)</h2>
       <div class="concept-meta">
-        <div class="box"><strong>Intuition</strong>LLMs do not read characters or whole words—they split text into common subword chunks called tokens (~3–4 chars in English).</div>
-        <div class="box"><strong>Product &amp; Business Impact</strong>Non-English scripts and rare words split into more tokens, directly multiplying latency and API bill.</div>
-        <div class="box"><strong>Common Misconception</strong>"LLMs see letters inside words." That's why models historically struggled to count 'r's in "strawberry"!</div>
+        <div class="box"><strong>Training &amp; Alignment</strong><strong>Pretraining</strong> (next-token prediction) → <strong>SFT</strong> (instruction format) → <strong>RLHF or DPO</strong> (alternative/complementary alignment methods).</div>
+        <div class="box"><strong>RAG vs LoRA</strong>They solve different problems and are often combined: <strong>RAG</strong> supplies fresh/private facts; <strong>LoRA</strong> adapts style, domain format, and behavior.</div>
+        <div class="box"><strong>Quantization &amp; Memory</strong>4-bit quantization cuts <strong>model weight storage</strong> ~4× (not total inference memory—KV-cache and activations still grow with context &amp; batch).</div>
       </div>
-      <label>Type any prompt, code, or brand name to simulate subword tokenization:</label>
+
+      <label>BPE Subword Tokenizer &amp; API Cost Simulator:</label>
       <input id="tokInput" type="text" value="JanAushadhi reduces medicine cost for strawberry farmers in Bengaluru!" />
-      <div id="tokOut" style="margin:12px 0;"></div>
+      <div id="tokOut" style="margin:10px 0;"></div>
       <div class="stat" id="tokStats"></div>
-    </section>
 
-    <!-- Stage 4 -->
-    <section id="m4" class="panel">
-      <h2>4. Transformers, Self-Attention &amp; Causal Masking</h2>
-      <div class="concept-meta">
-        <div class="box"><strong>Intuition</strong>Each token asks a Query (<code>Q</code>), compares against every other token's Key (<code>K</code>), and blends their Values (<code>V</code>).</div>
-        <div class="box"><strong>Product &amp; Business Impact</strong>Standard attention scales quadratically (<code>O(N²)</code>) with context length—why 128k prompts cost more and take longer.</div>
-        <div class="box"><strong>Attention Variants</strong>MHA (1 KV head per Q head) → GQA (shared KV heads, Llama-3) → MQA (1 KV head total, fastest KV cache).</div>
-      </div>
-      <label><input id="causalChk" type="checkbox" checked /> Apply Causal Mask (Decoder LLM — blocks future tokens)</label>
-      <label>Attention Sharpness (<span id="attnScaleLbl">1.0</span>)</label>
-      <input id="attnScale" type="range" min="0.3" max="3.0" step="0.1" value="1.0" />
-      <div id="attnWrap" style="margin-top:12px;"></div>
-    </section>
-
-    <!-- Stage 5 -->
-    <section id="m5" class="panel">
-      <h2>5. Pretraining → SFT → RLHF/DPO &amp; LoRA Fine-Tuning</h2>
-      <div class="concept-meta">
-        <div class="box"><strong>3-Stage Pipeline</strong><strong>1. Pretraining</strong> (predict next token on trillions of tokens) → <strong>2. SFT</strong> (learn Q&amp;A format) → <strong>3. RLHF/DPO</strong> (align tone &amp; safety).</div>
-        <div class="box"><strong>LoRA Insight</strong>Instead of updating all 7B weights, LoRA freezes the base model and trains tiny low-rank adapter matrices (<code>A × B</code>).</div>
-        <div class="box"><strong>When to Fine-Tune vs RAG</strong>Use <strong>RAG</strong> for fresh facts (circulars, prices); use <strong>LoRA/SFT</strong> for strict style, domain format, or latency.</div>
-      </div>
+      <hr class="sep" />
       <div class="grid-2">
         <div>
+          <strong>Self-Attention Matrix (Vaswani et al., 2017)</strong>
+          <label><input id="causalChk" type="checkbox" checked /> Apply Causal Mask (Decoder LLM)</label>
+          <label>Attention Sharpness (<span id="attnScaleLbl">1.0</span>)</label>
+          <input id="attnScale" type="range" min="0.3" max="3.0" step="0.1" value="1.0" />
+          <div id="attnWrap" style="margin-top:10px;"></div>
+        </div>
+        <div>
+          <strong>LoRA Low-Rank Adapters (Hu et al., 2021)</strong>
           <label>LoRA Rank r (<span id="loraRLbl">8</span>)</label>
           <input id="loraR" type="range" min="2" max="64" step="2" value="8" />
-          <label>Hidden Dimension d (<span id="loraDLbl">4096</span>)</label>
-          <select id="loraD">
-            <option value="2048">2048 (~1B-3B model)</option>
-            <option value="4096" selected>4096 (~7B-8B model)</option>
-            <option value="8192">8192 (~70B model)</option>
-          </select>
-        </div>
-        <div>
+          <select id="loraD"><option value="2048">d=2048 (~3B)</option><option value="4096" selected>d=4096 (~7B)</option><option value="8192">d=8192 (~70B)</option></select>
           <div class="stat" id="loraOut"></div>
-          <canvas id="loraCanvas" width="440" height="200"></canvas>
-          <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">Reference: <em>Hu et al. (2021), LoRA: Low-Rank Adaptation of Large Language Models</em>.</div>
+          <canvas id="loraCanvas" width="440" height="190"></canvas>
         </div>
       </div>
-    </section>
 
-    <!-- Stage 6 -->
-    <section id="m6" class="panel">
-      <h2>6. Inference: Sampling (Top-K/Top-P) &amp; KV-Cache VRAM</h2>
-      <div class="concept-meta">
-        <div class="box"><strong>Sampling Intuition</strong>Temperature reshapes probabilities; Top-K / Top-P cut off unlikely tail tokens before rolling the dice.</div>
-        <div class="box"><strong>KV-Cache Intuition</strong>Caching past Key/Value tensors avoids recomputing the whole prompt on every generated token—trading VRAM for speed.</div>
-        <div class="box"><strong>Production Rule</strong>4-bit quantization cuts weight VRAM 4×, letting a 7B model fit on an 8 GB consumer GPU.</div>
-      </div>
+      <hr class="sep" />
       <div class="grid-2">
         <div>
-          <label>Temperature T = <strong id="tempLbl">1.00</strong></label>
+          <strong>Temperature &amp; Sampling</strong>
+          <label>Temperature T = <strong id="tempLbl">1.00</strong> · Top Logit = <strong id="logitLbl">2.5</strong></label>
           <input id="tempSlider" type="range" min="0.1" max="2.5" step="0.05" value="1.0" />
-          <label>Top Token ("cat") Logit = <strong id="logitLbl">2.5</strong></label>
           <input id="logitSlider" type="range" min="-1.0" max="5.0" step="0.1" value="2.5" />
-          <div id="softmaxBars" style="margin-top:12px;"></div>
+          <div id="softmaxBars" style="margin-top:10px;"></div>
         </div>
         <div>
-          <label>Model Size &amp; Quantization</label>
+          <strong>Weights + KV-Cache VRAM (GQA, Ainslie et al. 2023)</strong>
           <select id="modelSize"><option value="7">7B Params</option><option value="14">14B Params</option><option value="70">70B Params</option></select>
-          <select id="quantBits" style="margin-top:6px;"><option value="4">4-bit (INT4)</option><option value="8">8-bit (INT8)</option><option value="16" selected>16-bit (FP16)</option></select>
+          <select id="quantBits" style="margin-top:6px;"><option value="4">4-bit Weight Storage</option><option value="8">8-bit Weight Storage</option><option value="16" selected>16-bit Weight Storage</option></select>
           <label>Context Length (<span id="ctxLbl">8192</span> tokens)</label>
           <input id="ctxSlider" type="range" min="1024" max="131072" step="1024" value="8192" />
           <div class="stat" id="vramOut"></div>
-          <div id="vramChallenge" class="quiz" style="margin-top:8px;"><strong>Challenge:</strong> Fit a <code>70B</code> model inside <code>48 GB</code> total VRAM at <code>8192</code> context. <span id="vramChallengeStatus">Pending</span></div>
-          <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">Reference: <em>Ainslie et al. (2023), GQA: Training Generalized Multi-Query Transformer Models</em>.</div>
+          <div id="vramChallenge" class="quiz"><strong>Challenge:</strong> Fit <code>70B</code> weights + KV-cache inside <code>48 GB</code> at <code>8192</code> context. <span id="vramChallengeStatus">Pending</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Stage 7 -->
-    <section id="m7" class="panel">
-      <h2>7. RAG Chunking, AI Agents (ReAct Loop) &amp; Evals</h2>
+    <!-- Stage 5: Building Real AI Apps -->
+    <section id="s5" class="panel">
+      <h2>Stage 5 — Building Real AI Applications (APIs, RAG, Agents &amp; Evals)</h2>
       <div class="concept-meta">
-        <div class="box"><strong>RAG Intuition</strong>Split documents into overlapping chunks, retrieve top matches via embeddings, and stuff them into the prompt.</div>
-        <div class="box"><strong>Agents Intuition</strong>An agent is an LLM inside a <code>while</code> loop: <strong>Thought → Tool Call → Observation → Answer</strong>.</div>
-        <div class="box"><strong>Evals Rule</strong>Never ship prompts on vibes—build a 20–50 case labeled test set and measure exact precision/recall.</div>
+        <div class="box"><strong>Production RAG Pipeline</strong>Beyond chunking: retrieval quality, hybrid search + <strong>reranking</strong>, context construction, grounded <strong>citations</strong>, and retrieval/answer evaluation.</div>
+        <div class="box"><strong>Agents &amp; Tool Calling</strong>Structured JSON outputs, retry/error handling, tool loops (<code>Thought → Action → Observation</code>), and trace logging.</div>
+        <div class="box"><strong>Evaluation Discipline</strong>Start with 20–50 labeled cases as a minimum smoke test; scale evaluation size with task complexity and business risk.</div>
       </div>
       <div class="grid-2">
         <div>
@@ -250,7 +251,7 @@
           <div id="ragChunks" style="margin-top:10px;"></div>
         </div>
         <div>
-          <strong>Agent ReAct Loop Stepper</strong>
+          <strong>Agent ReAct Loop Stepper (Yao et al., 2022)</strong>
           <div style="margin:8px 0;">
             <button id="agentStepBtn" class="btn" type="button">Next Agent Step →</button>
             <button id="agentResetBtn" class="btn btn-ghost" type="button">Reset</button>
@@ -260,62 +261,47 @@
       </div>
     </section>
 
-    <!-- Stage 8: Classical ML & Exam Metrics -->
-    <section id="m8" class="panel">
-      <h2>8. Classical ML, Bias–Variance &amp; Exam Metrics</h2>
+    <!-- Stage 6: Career & Continuous Upskilling -->
+    <section id="s6" class="panel">
+      <h2>Stage 6 — Personalised Career Path, Role Maps &amp; Continuous Upskilling</h2>
       <div class="concept-meta">
-        <div class="box"><strong>Exam Core</strong>University &amp; GATE AI/ML exams test Linear/Logistic Regression, Decision Trees, SVM, K-Means, PCA, Bayes' Theorem, and Search (BFS, A*, Minimax).</div>
-        <div class="box"><strong>Confusion Matrix Trap</strong>On 99% non-fraud data, predicting "not fraud" for everything gives 99% Accuracy and 0% Recall. Always check Precision, Recall &amp; F1.</div>
-        <div class="box"><strong>Bias–Variance</strong>Too simple = High Bias (underfitting). Too complex = High Variance (overfitting). Look for the sweet-spot U-curve minimum.</div>
+        <div class="box"><strong>Foundations (Evergreen)</strong>Linear algebra, probability, Python, SQL, Train/Val/Test splits, Bias–Variance, Backprop.</div>
+        <div class="box"><strong>Modern AI (Current Stack)</strong>PyTorch, Hugging Face, Transformers, LoRA, Quantization, RAG + Reranking, Agents &amp; Evals.</div>
+        <div class="box"><strong>Emerging (Keep Tracking)</strong>Reasoning models, multimodal agents, sparse autoencoders (Neuronpedia), inference optimization.</div>
       </div>
-      <div class="grid-2">
-        <div>
-          <strong>Live Confusion Matrix &amp; Metric Visual</strong>
-          <label>True Positives (TP = <span id="tpLbl">80</span>)</label>
-          <input id="tpSlider" type="range" min="0" max="100" value="80" />
-          <label>False Positives (FP = <span id="fpLbl">20</span>)</label>
-          <input id="fpSlider" type="range" min="0" max="100" value="20" />
-          <label>False Negatives (FN = <span id="fnLbl">10</span>)</label>
-          <input id="fnSlider" type="range" min="0" max="100" value="10" />
-          <label>True Negatives (TN = <span id="tnLbl">90</span>)</label>
-          <input id="tnSlider" type="range" min="0" max="200" value="90" />
-          <div id="cmVisual" style="margin-top:10px;"></div>
-        </div>
-        <div>
-          <strong>Bias–Variance U-Curve Visual</strong>
-          <label>Model Complexity (<span id="bvLbl">5</span> / 10)</label>
-          <input id="bvSlider" type="range" min="1" max="10" value="5" />
-          <div class="stat" id="bvStats"></div>
-          <canvas id="bvCanvas" width="440" height="240"></canvas>
-        </div>
-      </div>
-      <div id="cmChallenge" class="quiz" style="margin-top:12px;"><strong>Challenge (Accuracy Trap):</strong> Achieve <code>Accuracy ≥ 85%</code> while <code>Recall ≤ 10%</code>. <span id="cmChallengeStatus">Pending</span></div>
-      <div style="margin-top:16px;">
-        <strong>Classical ML Visual Sandbox: K-Means Clustering &amp; Linear Regression</strong>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
-          <button id="mlRegBtn" class="btn" type="button">Fit Linear Regression</button>
-          <button id="mlKmeansBtn" class="btn btn-ghost" type="button">Step K-Means Centroids</button>
-          <button id="mlResetBtn" class="btn btn-ghost" type="button">Reset Points</button>
-        </div>
-        <canvas id="mlCanvas" width="640" height="240" style="max-width:640px;"></canvas>
-      </div>
-    </section>
 
-    <!-- Stage 9: Job Interviews & Career Capstones -->
-    <section id="m9" class="panel">
-      <h2>9. Job Interview Drills &amp; Career Capstone Blueprints</h2>
-      <div class="concept-meta">
-        <div class="box"><strong>Capstone 1 — Evaluated RAG App</strong>Build a Q&amp;A bot over PDFs with ChromaDB/FAISS + a 30-question ground-truth eval suite measuring retrieval Recall@3.</div>
-        <div class="box"><strong>Capstone 2 — Tabular ML + Error Analysis</strong>Train XGBoost/LogReg on a messy public dataset, plot SHAP feature importance, and document your top 10 failure cases.</div>
-        <div class="box"><strong>Capstone 3 — Tool-Calling Agent</strong>Build a structured-JSON agent with unit tests, retry logic, and latency/cost logging.</div>
+      <div class="box" style="margin-bottom:16px;">
+        <strong>Personalised Learning Path Generator</strong>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label>Your Starting Level</label>
+            <select id="pLevel">
+              <option value="zero">Zero Coding / AI Background</option>
+              <option value="python">Know Python, New to AI/ML</option>
+              <option value="ml">Know Classical ML, Want GenAI/LLMs</option>
+            </select>
+          </div>
+          <div>
+            <label>Target Career Track</label>
+            <select id="pRole">
+              <option value="genai">Generative AI / LLM App Engineer</option>
+              <option value="aiml">AI / ML Engineer</option>
+              <option value="ds">Data Scientist</option>
+              <option value="research">AI Research / Deep Learning</option>
+              <option value="auto">AI Product &amp; Automation</option>
+            </select>
+          </div>
+        </div>
+        <div id="pPlanOut" class="stat" style="color:var(--text); font-family:inherit; margin-top:10px;"></div>
       </div>
-      <strong>Top AI / ML Interview Questions (Click any card to reveal the senior-level answer)</strong>
-      <div id="iqList" style="margin-top:10px;"></div>
+
+      <strong>Top AI / ML Interview Drills (Click to reveal answer)</strong>
+      <div id="iqList" style="margin-top:8px;"></div>
     </section>
 
     <!-- External Resources -->
     <section id="resources" class="panel">
-      <h2>15 Best External Visual &amp; Interactive AI Explainers</h2>
+      <h2>15 Curated Visual &amp; Interactive AI Explainers</h2>
       <div class="res-grid">
         <div class="res-card"><a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Transformer Explainer ↗</a><div>Run GPT-2 in your browser step by step.</div></div>
         <div class="res-card"><a href="https://bbycroft.net/llm" target="_blank" rel="noopener">Brendan Bycroft LLM 3D ↗</a><div>3D walkthrough of every layer &amp; matrix op.</div></div>
@@ -337,40 +323,33 @@
   </div>
 
   <script>
-    const PROG_KEY = "ai_visual_lab_progress_v1";
-    let currentStage = "m1";
+    const PROG_KEY = "ai_visual_lab_v2_progress";
+    let currentStage = "s1";
 
     function loadProgress() {
       try { return JSON.parse(localStorage.getItem(PROG_KEY) || "{}"); }
       catch { return {}; }
     }
-
     function updateProgressUI() {
       const p = loadProgress();
-      const stages = ["m1","m2","m3","m4","m5","m6","m7","m8","m9"];
-      const doneCount = stages.filter(s => p[s]).length;
-      document.getElementById("progText").textContent = `${doneCount} / 9 Modules Mastered`;
-      document.querySelectorAll(".stage-btn").forEach(btn => {
-        btn.classList.toggle("done", Boolean(p[btn.dataset.stage]));
-      });
+      const stages = ["s1","s2","s3","s4","s5","s6"];
+      document.getElementById("progText").textContent = `${stages.filter(s => p[s]).length} / 6 Stages Completed`;
+      document.querySelectorAll(".stage-btn").forEach(btn => btn.classList.toggle("done", Boolean(p[btn.dataset.stage])));
     }
-
     function openStage(id) {
       currentStage = id;
       document.querySelectorAll(".stage-btn").forEach(b => b.classList.toggle("active", b.dataset.stage === id));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === id));
     }
-
     document.querySelectorAll(".stage-btn").forEach(btn => btn.addEventListener("click", () => openStage(btn.dataset.stage)));
     document.getElementById("markMasteredBtn").addEventListener("click", () => {
       if (currentStage === "resources") return;
-      const p = loadProgress();
-      p[currentStage] = !p[currentStage];
+      const p = loadProgress(); p[currentStage] = !p[currentStage];
       localStorage.setItem(PROG_KEY, JSON.stringify(p));
       updateProgressUI();
     });
 
-    // Stage 1: Vectors & GD
+    // Stage 1: Vectors
     function drawVecLab() {
       const aDeg = Number(document.getElementById("aDeg").value);
       const bDeg = Number(document.getElementById("bDeg").value);
@@ -379,15 +358,13 @@
       document.getElementById("bDegLbl").textContent = bDeg;
       document.getElementById("bMagLbl").textContent = bMag.toFixed(1);
       const ar = aDeg * Math.PI / 180, br = bDeg * Math.PI / 180;
-      const ax = Math.cos(ar), ay = Math.sin(ar);
-      const bx = bMag * Math.cos(br), by = bMag * Math.sin(br);
-      const dot = ax * bx + ay * by;
-      const cos = dot / (Math.hypot(ax, ay) * Math.hypot(bx, by));
+      const ax = Math.cos(ar), ay = Math.sin(ar), bx = bMag * Math.cos(br), by = bMag * Math.sin(br);
+      const dot = ax * bx + ay * by, cos = dot / (Math.hypot(ax, ay) * Math.hypot(bx, by));
       document.getElementById("vecStats").textContent = `Dot: ${dot.toFixed(3)} | Cosine: ${cos.toFixed(3)}`;
       const ctx = document.getElementById("vecCanvas").getContext("2d");
-      ctx.clearRect(0, 0, 440, 260);
-      const cx = 220, cy = 130, sc = 45;
-      ctx.strokeStyle = "#1f2937"; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(440, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, 260); ctx.stroke();
+      ctx.clearRect(0, 0, 440, 250);
+      const cx = 220, cy = 125, sc = 45;
+      ctx.strokeStyle = "#1f2937"; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(440, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, 250); ctx.stroke();
       [[ax, ay, "#38bdf8", "A"], [bx, by, "#34d399", "B"]].forEach(([x, y, col, lbl]) => {
         ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + x * sc, cy - y * sc); ctx.stroke();
@@ -396,6 +373,82 @@
       });
     }
 
+    // Stage 2: Classical ML
+    function drawCM() {
+      const tp = Number(document.getElementById("tpSlider").value), fp = Number(document.getElementById("fpSlider").value);
+      const fn = Number(document.getElementById("fnSlider").value), tn = Number(document.getElementById("tnSlider").value);
+      document.getElementById("tpLbl").textContent = tp; document.getElementById("fpLbl").textContent = fp;
+      document.getElementById("fnLbl").textContent = fn; document.getElementById("tnLbl").textContent = tn;
+      const tot = tp + fp + fn + tn || 1, acc = (tp + tn) / tot;
+      const prec = (tp + fp) ? tp / (tp + fp) : 0, rec = (tp + fn) ? tp / (tp + fn) : 0;
+      const f1 = (prec + rec) ? (2 * prec * rec) / (prec + rec) : 0;
+      document.getElementById("cmVisual").innerHTML = `
+        <table class="attn" style="margin-bottom:8px;">
+          <tr><th></th><th>Pred +</th><th>Pred -</th></tr>
+          <tr><th>Actual +</th><td style="background:rgba(52,211,153,0.28);">TP: ${tp}</td><td style="background:rgba(248,113,113,0.28);">FN: ${fn}</td></tr>
+          <tr><th>Actual -</th><td style="background:rgba(251,191,36,0.28);">FP: ${fp}</td><td style="background:rgba(56,189,248,0.25);">TN: ${tn}</td></tr>
+        </table>
+        <div class="stat">Acc: ${(acc*100).toFixed(1)}% | Prec: ${(prec*100).toFixed(1)}% | Recall: ${(rec*100).toFixed(1)}% | F1: ${(f1*100).toFixed(1)}%</div>
+      `;
+      const cs = document.getElementById("cmChallengeStatus");
+      if (acc >= 0.85 && rec <= 0.10) { cs.textContent = "SOLVED ✓ (Accuracy Trap!)"; cs.style.color = "var(--green)"; }
+      else { cs.textContent = "Pending"; cs.style.color = "var(--amber)"; }
+    }
+
+    function drawBV() {
+      const c = Number(document.getElementById("bvSlider").value);
+      document.getElementById("bvLbl").textContent = c;
+      const trainErr = Math.max(2, 42 * Math.exp(-0.35 * c));
+      const testErr = trainErr + 1.2 * Math.pow(Math.max(0, c - 4), 1.7) + (c < 4 ? (4 - c) * 5 : 0);
+      const zone = c <= 3 ? "Underfitting (High Bias)" : (c >= 7 ? "Overfitting (High Variance)" : "Balanced Sweet Spot");
+      document.getElementById("bvStats").textContent = `${zone} | Train: ${trainErr.toFixed(1)}% | Test: ${testErr.toFixed(1)}%`;
+      const ctx = document.getElementById("bvCanvas").getContext("2d");
+      ctx.clearRect(0, 0, 440, 230);
+      const toX = x => 30 + (x - 1) * 42, toY = e => 205 - Math.min(e, 55) * 3.2;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let x = 1; x <= 10; x += 0.25) { const te = Math.max(2, 42 * Math.exp(-0.35 * x)); x === 1 ? ctx.moveTo(toX(x), toY(te)) : ctx.lineTo(toX(x), toY(te)); }
+      ctx.stroke();
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let x = 1; x <= 10; x += 0.25) { const tr = Math.max(2, 42 * Math.exp(-0.35 * x)), ts = tr + 1.2 * Math.pow(Math.max(0, x - 4), 1.7) + (x < 4 ? (4 - x) * 5 : 0); x === 1 ? ctx.moveTo(toX(x), toY(ts)) : ctx.lineTo(toX(x), toY(ts)); }
+      ctx.stroke();
+      ctx.fillStyle = "#f87171"; ctx.beginPath(); ctx.arc(toX(c), toY(testErr), 6, 0, Math.PI * 2); ctx.fill();
+    }
+
+    let mlPoints = [], mlCentroids = [], mlShowReg = false;
+    function resetML() {
+      mlPoints = [];
+      for (let i = 0; i < 18; i++) {
+        const c = i % 2, bx = c === 0 ? 180 : 450, by = c === 0 ? 150 : 75;
+        mlPoints.push({ x: bx + (Math.random() - 0.5) * 140, y: by + (Math.random() - 0.5) * 80, cluster: -1 });
+      }
+      mlCentroids = [{ x: 100, y: 45 }, { x: 540, y: 175 }];
+      mlShowReg = false;
+      drawML();
+    }
+    function drawML() {
+      const ctx = document.getElementById("mlCanvas").getContext("2d");
+      ctx.clearRect(0, 0, 640, 220);
+      if (mlShowReg && mlPoints.length) {
+        const mx = mlPoints.reduce((s, p) => s + p.x, 0) / mlPoints.length, my = mlPoints.reduce((s, p) => s + p.y, 0) / mlPoints.length;
+        let num = 0, den = 0;
+        mlPoints.forEach(p => { num += (p.x - mx) * (p.y - my); den += (p.x - mx) ** 2; });
+        const slope = den ? num / den : 0, intercept = my - slope * mx;
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(0, intercept); ctx.lineTo(640, slope * 640 + intercept); ctx.stroke();
+      }
+      const cols = ["#9ca3af", "#34d399", "#fbbf24"];
+      mlPoints.forEach(p => { ctx.fillStyle = cols[p.cluster + 1]; ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill(); });
+      mlCentroids.forEach((c, idx) => { ctx.strokeStyle = idx === 0 ? "#34d399" : "#fbbf24"; ctx.lineWidth = 3; ctx.strokeRect(c.x - 7, c.y - 7, 14, 14); });
+    }
+    document.getElementById("mlRegBtn").addEventListener("click", () => { mlShowReg = !mlShowReg; drawML(); });
+    document.getElementById("mlKmeansBtn").addEventListener("click", () => {
+      mlPoints.forEach(p => { p.cluster = Math.hypot(p.x - mlCentroids[0].x, p.y - mlCentroids[0].y) <= Math.hypot(p.x - mlCentroids[1].x, p.y - mlCentroids[1].y) ? 0 : 1; });
+      [0, 1].forEach(k => { const grp = mlPoints.filter(p => p.cluster === k); if (grp.length) { mlCentroids[k].x = grp.reduce((s, p) => s + p.x, 0) / grp.length; mlCentroids[k].y = grp.reduce((s, p) => s + p.y, 0) / grp.length; } });
+      drawML();
+    });
+    document.getElementById("mlResetBtn").addEventListener("click", resetML);
+
+    // Stage 3: Deep Learning
     function drawGD() {
       const lr = Number(document.getElementById("lrSlider").value);
       document.getElementById("lrLbl").textContent = lr.toFixed(2);
@@ -404,8 +457,8 @@
       const last = pts[pts.length - 1];
       document.getElementById("gdStats").textContent = `Step 12: w=${last.w.toFixed(2)} | Loss=${last.l.toFixed(2)}`;
       const ctx = document.getElementById("gdCanvas").getContext("2d");
-      ctx.clearRect(0, 0, 440, 260);
-      const toX = x => 220 + x * 36, toY = y => 240 - Math.min(y, 25) * 8.5;
+      ctx.clearRect(0, 0, 440, 230);
+      const toX = x => 220 + x * 36, toY = y => 210 - Math.min(y, 25) * 7.5;
       ctx.strokeStyle = "#4b5563"; ctx.lineWidth = 2; ctx.beginPath();
       for (let x = -5; x <= 5; x += 0.2) { x === -5 ? ctx.moveTo(toX(x), toY(x*x)) : ctx.lineTo(toX(x), toY(x*x)); }
       ctx.stroke();
@@ -415,162 +468,87 @@
       pts.forEach(p => { ctx.beginPath(); ctx.arc(toX(p.w), toY(p.l), 4, 0, Math.PI * 2); ctx.fill(); });
     }
 
-    // Stage 2: Backprop
     function drawNN() {
-      const x = Number(document.getElementById("nnX").value);
-      const w1 = Number(document.getElementById("nnW1").value);
-      const w2 = Number(document.getElementById("nnW2").value);
+      const x = Number(document.getElementById("nnX").value), w1 = Number(document.getElementById("nnW1").value), w2 = Number(document.getElementById("nnW2").value);
       const relu = document.getElementById("nnRelu").checked;
-      document.getElementById("nnXLbl").textContent = x.toFixed(1);
-      document.getElementById("nnW1Lbl").textContent = w1.toFixed(1);
-      document.getElementById("nnW2Lbl").textContent = w2.toFixed(1);
-      const z1 = x * w1;
-      const a1 = relu ? Math.max(0, z1) : z1;
-      const yPred = a1 * w2;
-      const yTrue = 1.0;
-      const loss = 0.5 * (yPred - yTrue) ** 2;
-      const dL_dy = yPred - yTrue;
-      const dL_dw2 = a1 * dL_dy;
-      const dL_dz1 = (dL_dy * w2) * (relu ? (z1 > 0 ? 1 : 0) : 1);
-      const dL_dw1 = x * dL_dz1;
-      document.getElementById("nnOut").innerHTML = `
-        Forward: z₁=${z1.toFixed(2)} → a₁=${a1.toFixed(2)} → ŷ=${yPred.toFixed(2)} (target 1.0) | Loss=${loss.toFixed(3)}<br />
-        Backward Gradients: dL/dW₂=${dL_dw2.toFixed(3)} | dL/dW₁=${dL_dw1.toFixed(3)}
-      `;
+      document.getElementById("nnXLbl").textContent = x.toFixed(1); document.getElementById("nnW1Lbl").textContent = w1.toFixed(1); document.getElementById("nnW2Lbl").textContent = w2.toFixed(1);
+      const z1 = x * w1, a1 = relu ? Math.max(0, z1) : z1, yPred = a1 * w2, loss = 0.5 * (yPred - 1.0) ** 2;
+      const dL_dy = yPred - 1.0, dL_dw2 = a1 * dL_dy, dL_dz1 = (dL_dy * w2) * (relu ? (z1 > 0 ? 1 : 0) : 1), dL_dw1 = x * dL_dz1;
+      document.getElementById("nnOut").innerHTML = `Forward: ŷ=${yPred.toFixed(2)} | Loss=${loss.toFixed(3)}<br />Backward: dL/dW₂=${dL_dw2.toFixed(3)} | dL/dW₁=${dL_dw1.toFixed(3)}`;
       const dead = relu && z1 <= 0 && x !== 0;
       const nnSt = document.getElementById("nnChallengeStatus");
-      if (dead) { nnSt.textContent = "SOLVED ✓ (Dying ReLU triggered!)"; nnSt.style.color = "var(--green)"; }
-      else { nnSt.textContent = "Pending (try negative x × W₁)"; nnSt.style.color = "var(--amber)"; }
-
+      if (dead) { nnSt.textContent = "SOLVED ✓ (Dying ReLU!)"; nnSt.style.color = "var(--green)"; } else { nnSt.textContent = "Pending"; nnSt.style.color = "var(--amber)"; }
       const ctx = document.getElementById("nnCanvas").getContext("2d");
-      ctx.clearRect(0, 0, 440, 220);
-      const nodes = [{x:70,y:110,lbl:`x=${x.toFixed(1)}`,col:"#38bdf8"},{x:220,y:110,lbl:`a₁=${a1.toFixed(2)}`,col:dead?"#6b7280":"#34d399"},{x:370,y:110,lbl:`ŷ=${yPred.toFixed(2)}`,col:"#a78bfa"}];
-      ctx.lineWidth = Math.max(1.5, Math.min(6, Math.abs(w1)*2.5));
-      ctx.strokeStyle = dead ? "#4b5563" : "#38bdf8";
-      ctx.beginPath(); ctx.moveTo(70,104); ctx.lineTo(220,104); ctx.stroke();
-      ctx.lineWidth = Math.max(1.5, Math.min(6, Math.abs(w2)*2.5));
-      ctx.strokeStyle = dead ? "#4b5563" : "#34d399";
-      ctx.beginPath(); ctx.moveTo(220,104); ctx.lineTo(370,104); ctx.stroke();
-      // Backward gradient lines
-      ctx.setLineDash([4,4]);
-      ctx.strokeStyle = dead ? "#4b5563" : "#f87171"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(370,122); ctx.lineTo(220,122); ctx.lineTo(70,122); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = "#f87171"; ctx.font = "11px monospace";
-      ctx.fillText(`← ∂L/∂W₁=${dL_dw1.toFixed(2)}`, 95, 142);
-      ctx.fillText(`← ∂L/∂W₂=${dL_dw2.toFixed(2)}`, 245, 142);
-      nodes.forEach(n => {
-        ctx.beginPath(); ctx.arc(n.x, n.y, 24, 0, Math.PI*2); ctx.fillStyle = "#0f172a"; ctx.fill();
-        ctx.strokeStyle = n.col; ctx.lineWidth = 3; ctx.stroke();
-        ctx.fillStyle = "#f3f4f6"; ctx.font = "11px monospace"; ctx.textAlign = "center"; ctx.fillText(n.lbl, n.x, n.y+4);
-      });
+      ctx.clearRect(0, 0, 440, 210);
+      const nodes = [{x:70,y:105,lbl:`x=${x.toFixed(1)}`,col:"#38bdf8"},{x:220,y:105,lbl:`a₁=${a1.toFixed(2)}`,col:dead?"#6b7280":"#34d399"},{x:370,y:105,lbl:`ŷ=${yPred.toFixed(2)}`,col:"#a78bfa"}];
+      ctx.lineWidth = Math.max(1.5, Math.min(5, Math.abs(w1)*2)); ctx.strokeStyle = dead ? "#4b5563" : "#38bdf8"; ctx.beginPath(); ctx.moveTo(70,99); ctx.lineTo(220,99); ctx.stroke();
+      ctx.lineWidth = Math.max(1.5, Math.min(5, Math.abs(w2)*2)); ctx.strokeStyle = dead ? "#4b5563" : "#34d399"; ctx.beginPath(); ctx.moveTo(220,99); ctx.lineTo(370,99); ctx.stroke();
+      ctx.setLineDash([4,4]); ctx.strokeStyle = dead ? "#4b5563" : "#f87171"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(370,117); ctx.lineTo(70,117); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#f87171"; ctx.font = "11px monospace"; ctx.fillText(`← ∂L/∂W₁=${dL_dw1.toFixed(2)}`, 105, 138); ctx.fillText(`← ∂L/∂W₂=${dL_dw2.toFixed(2)}`, 255, 138);
+      nodes.forEach(n => { ctx.beginPath(); ctx.arc(n.x, n.y, 22, 0, Math.PI*2); ctx.fillStyle = "#0f172a"; ctx.fill(); ctx.strokeStyle = n.col; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = "#f3f4f6"; ctx.font = "11px monospace"; ctx.textAlign = "center"; ctx.fillText(n.lbl, n.x, n.y+4); });
     }
 
-    // Stage 3: Tokenizer
+    // Stage 4: LLMs
     function drawTokens() {
       const text = document.getElementById("tokInput").value;
       const parts = text.match(/[A-Z]?[a-z]{1,4}|[0-9]+|\s+|[^\sA-Za-z0-9]+/g) || [];
       const colors = ["rgba(56,189,248,0.2)", "rgba(52,211,153,0.2)", "rgba(251,191,36,0.2)", "rgba(167,139,250,0.2)"];
-      document.getElementById("tokOut").innerHTML = parts.map((p, i) =>
-        `<span class="tok-pill" style="background:${colors[i % colors.length]}">${p.replace(/ /g, "␣")}</span>`
-      ).join("");
-      const costPer1M = 0.15;
-      document.getElementById("tokStats").textContent =
-        `Characters: ${text.length} | Simulated Subword Tokens: ${parts.length} | Est. Input Cost @ $0.15/1M: $${((parts.length / 1e6) * costPer1M).toFixed(7)}`;
+      document.getElementById("tokOut").innerHTML = parts.map((p, i) => `<span class="tok-pill" style="background:${colors[i % colors.length]}">${p.replace(/ /g, "␣")}</span>`).join("");
+      document.getElementById("tokStats").textContent = `Chars: ${text.length} | Simulated Tokens: ${parts.length} | Est. Input @ $0.15/1M: $${((parts.length / 1e6) * 0.15).toFixed(7)}`;
     }
-
-    // Stage 4: Attention
     function drawAttn() {
-      const causal = document.getElementById("causalChk").checked;
-      const scale = Number(document.getElementById("attnScale").value);
+      const causal = document.getElementById("causalChk").checked, scale = Number(document.getElementById("attnScale").value);
       document.getElementById("attnScaleLbl").textContent = scale.toFixed(1);
-      const tokens = ["The", "cat", "sat", "down"];
-      const base = [[2.0,0.5,0.2,0.1],[1.2,2.2,0.6,0.3],[0.3,1.8,2.1,0.9],[0.2,0.7,1.9,2.3]];
+      const tokens = ["The", "cat", "sat", "down"], base = [[2.0,0.5,0.2,0.1],[1.2,2.2,0.6,0.3],[0.3,1.8,2.1,0.9],[0.2,0.7,1.9,2.3]];
       let html = `<table class="attn"><tr><th>Q \\ K</th>${tokens.map(t => `<th>${t}</th>`).join("")}</tr>`;
       base.forEach((row, i) => {
-        const logits = row.map((v, j) => (causal && j > i) ? -1e9 : v * scale);
-        const m = Math.max(...logits), exps = logits.map(v => Math.exp(v - m)), s = exps.reduce((a,b) => a + b, 0);
-        const probs = exps.map(e => e / s);
-        html += `<tr><th>${tokens[i]}</th>${probs.map(p => `<td style="background:rgba(52,211,153,${(p*0.75).toFixed(2)})">${p.toFixed(2)}</td>`).join("")}</tr>`;
+        const logits = row.map((v, j) => (causal && j > i) ? -1e9 : v * scale), m = Math.max(...logits), exps = logits.map(v => Math.exp(v - m)), s = exps.reduce((a,b) => a + b, 0);
+        html += `<tr><th>${tokens[i]}</th>${exps.map(e => `<td style="background:rgba(52,211,153,${((e/s)*0.75).toFixed(2)})">${(e/s).toFixed(2)}</td>`).join("")}</tr>`;
       });
       document.getElementById("attnWrap").innerHTML = html + "</table>";
     }
-
-    // Stage 5: LoRA
     function drawLoRA() {
-      const r = Number(document.getElementById("loraR").value);
-      const d = Number(document.getElementById("loraD").value);
+      const r = Number(document.getElementById("loraR").value), d = Number(document.getElementById("loraD").value);
       document.getElementById("loraRLbl").textContent = r;
-      const layers = d === 8192 ? 80 : (d === 2048 ? 24 : 32);
-      const baseB = d === 8192 ? 70 : (d === 2048 ? 3 : 7);
-      const loraParams = 4 * 2 * d * r * layers;
-      const pct = (loraParams / (baseB * 1e9)) * 100;
-      document.getElementById("loraOut").innerHTML = `
-        Base Model: ${baseB}B frozen weights<br />
-        LoRA Trainable Params (Q/K/V/O): <strong>${(loraParams / 1e6).toFixed(2)}M</strong> (${pct.toFixed(3)}% of base)
-      `;
+      const layers = d === 8192 ? 80 : (d === 2048 ? 24 : 32), baseB = d === 8192 ? 70 : (d === 2048 ? 3 : 7);
+      const loraParams = 4 * 2 * d * r * layers, pct = (loraParams / (baseB * 1e9)) * 100;
+      document.getElementById("loraOut").innerHTML = `Base: ${baseB}B frozen | LoRA (Q/K/V/O): <strong>${(loraParams / 1e6).toFixed(2)}M</strong> (${pct.toFixed(3)}%)`;
       const ctx = document.getElementById("loraCanvas").getContext("2d");
-      ctx.clearRect(0, 0, 440, 200);
-      ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 2;
-      ctx.fillRect(30, 30, 140, 140); ctx.strokeRect(30, 30, 140, 140);
-      ctx.fillStyle = "#94a3b8"; ctx.font = "12px monospace"; ctx.textAlign = "center";
-      ctx.fillText(`Frozen W (${d}×${d})`, 100, 104);
-      ctx.fillText("+", 195, 104);
-      const rw = Math.max(8, Math.round((r / 64) * 34));
+      ctx.clearRect(0, 0, 440, 190);
+      ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 2; ctx.fillRect(30, 25, 130, 130); ctx.strokeRect(30, 25, 130, 130);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "12px monospace"; ctx.textAlign = "center"; ctx.fillText(`Frozen W (${d}×${d})`, 95, 95); ctx.fillText("+", 185, 95);
+      const rw = Math.max(8, Math.round((r / 64) * 32));
       ctx.fillStyle = "rgba(52,211,153,0.28)"; ctx.strokeStyle = "#34d399";
-      ctx.fillRect(225, 30, rw, 140); ctx.strokeRect(225, 30, rw, 140);
-      ctx.fillRect(285, 80, 120, rw); ctx.strokeRect(285, 80, 120, rw);
-      ctx.fillStyle = "#34d399";
-      ctx.fillText(`A (${d}×${r})`, 225 + rw/2, 185);
-      ctx.fillText("×", 272, 104);
-      ctx.fillText(`B (${r}×${d})`, 345, 72);
+      ctx.fillRect(215, 25, rw, 130); ctx.strokeRect(215, 25, rw, 130);
+      ctx.fillRect(275, 75, 120, rw); ctx.strokeRect(275, 75, 120, rw);
+      ctx.fillStyle = "#34d399"; ctx.fillText(`A (${d}×${r})`, 215 + rw/2, 172); ctx.fillText("×", 262, 95); ctx.fillText(`B (${r}×${d})`, 335, 65);
     }
-
-    // Stage 6: Softmax & VRAM
     function drawSoftmax() {
-      const T = Number(document.getElementById("tempSlider").value);
-      const topZ = Number(document.getElementById("logitSlider").value);
-      document.getElementById("tempLbl").textContent = T.toFixed(2);
-      document.getElementById("logitLbl").textContent = topZ.toFixed(1);
-      const tokens = ["cat", "dog", "bird", "fish"];
-      const scaled = [topZ, 1.2, 0.4, -0.5].map(z => z / T);
+      const T = Number(document.getElementById("tempSlider").value), topZ = Number(document.getElementById("logitSlider").value);
+      document.getElementById("tempLbl").textContent = T.toFixed(2); document.getElementById("logitLbl").textContent = topZ.toFixed(1);
+      const tokens = ["cat", "dog", "bird", "fish"], scaled = [topZ, 1.2, 0.4, -0.5].map(z => z / T);
       const m = Math.max(...scaled), exps = scaled.map(z => Math.exp(z - m)), sum = exps.reduce((a,b) => a + b, 0);
-      const probs = exps.map(e => e / sum);
-      document.getElementById("softmaxBars").innerHTML = tokens.map((tok, i) => `
-        <div class="bar-row"><span>${tok}</span><div class="bar-bg"><div class="bar-fill" style="width:${(probs[i]*100).toFixed(1)}%"></div></div><span>${(probs[i]*100).toFixed(1)}%</span></div>
-      `).join("");
+      document.getElementById("softmaxBars").innerHTML = tokens.map((tok, i) => `<div class="bar-row"><span>${tok}</span><div class="bar-bg"><div class="bar-fill" style="width:${((exps[i]/sum)*100).toFixed(1)}%"></div></div><span>${((exps[i]/sum)*100).toFixed(1)}%</span></div>`).join("");
     }
-
     function drawVRAM() {
-      const p = Number(document.getElementById("modelSize").value);
-      const bits = Number(document.getElementById("quantBits").value);
-      const ctx = Number(document.getElementById("ctxSlider").value);
+      const p = Number(document.getElementById("modelSize").value), bits = Number(document.getElementById("quantBits").value), ctx = Number(document.getElementById("ctxSlider").value);
       document.getElementById("ctxLbl").textContent = ctx;
-      const layers = p >= 70 ? 80 : (p >= 14 ? 40 : 32);
-      const weights = (p * 1e9 * (bits / 8)) / 1e9;
-      const kv = (2 * 2 * layers * 8 * 128 * ctx) / 1e9;
-      const total = weights + kv;
-      document.getElementById("vramOut").innerHTML = `Weights: ${weights.toFixed(2)} GB | KV-Cache: ${kv.toFixed(2)} GB | Total: <strong>${total.toFixed(2)} GB</strong>`;
+      const layers = p >= 70 ? 80 : (p >= 14 ? 40 : 32), weights = (p * 1e9 * (bits / 8)) / 1e9, kv = (2 * 2 * layers * 8 * 128 * ctx) / 1e9, total = weights + kv;
+      document.getElementById("vramOut").innerHTML = `Weight Storage: ${weights.toFixed(2)} GB | KV-Cache: ${kv.toFixed(2)} GB | Total: <strong>${total.toFixed(2)} GB</strong>`;
       const vs = document.getElementById("vramChallengeStatus");
-      if (p === 70 && ctx >= 8192 && total <= 48) { vs.textContent = "SOLVED ✓ (4-bit quantization fits 70B in 48 GB!)"; vs.style.color = "var(--green)"; }
-      else { vs.textContent = "Pending (select 70B + 4-bit)"; vs.style.color = "var(--amber)"; }
+      if (p === 70 && ctx >= 8192 && total <= 48) { vs.textContent = "SOLVED ✓ (4-bit weights fit 70B in 48 GB!)"; vs.style.color = "var(--green)"; }
+      else { vs.textContent = "Pending"; vs.style.color = "var(--amber)"; }
     }
 
-    // Stage 7: RAG & Agent
+    // Stage 5: RAG & Agents
     function drawRAG() {
-      const size = Number(document.getElementById("ragSize").value);
-      const ov = Math.min(Number(document.getElementById("ragOv").value), size - 10);
-      document.getElementById("ragSizeLbl").textContent = size;
-      document.getElementById("ragOvLbl").textContent = ov;
+      const size = Number(document.getElementById("ragSize").value), ov = Math.min(Number(document.getElementById("ragOv").value), size - 10);
+      document.getElementById("ragSizeLbl").textContent = size; document.getElementById("ragOvLbl").textContent = ov;
       const doc = "RBI requires Payment Aggregators to maintain an escrow account with a scheduled commercial bank. Settlement follows T+1 timelines and merchant KYC is mandatory.";
       const chunks = [];
-      for (let i = 0; i < doc.length; i += (size - ov)) {
-        chunks.push(doc.slice(i, i + size));
-        if (i + size >= doc.length) break;
-      }
+      for (let i = 0; i < doc.length; i += (size - ov)) { chunks.push(doc.slice(i, i + size)); if (i + size >= doc.length) break; }
       document.getElementById("ragChunks").innerHTML = chunks.map((c, idx) => `<div class="chunk-box"><strong>Chunk ${idx+1}:</strong> ${c}</div>`).join("");
     }
-
     const AGENT_STEPS = [
       { k: "User Prompt", v: "What is the Jan Aushadhi MRP for Petril 0.5mg?" },
       { k: "Thought 1", v: "User gave brand 'Petril', not generic salt. Call brand_lookup('Petril')." },
@@ -580,77 +558,34 @@
       { k: "Final Answer", v: "Petril contains Clonazepam. Jan Aushadhi Code 319 (Clonazepam 0.5mg, 10s) has MRP Rs. 5.50." }
     ];
     let agentIdx = 1;
-    function drawAgent() {
-      document.getElementById("agentTrace").innerHTML = AGENT_STEPS.slice(0, agentIdx).map(s =>
-        `<div class="step-card"><strong>${s.k}:</strong> ${s.v}</div>`
-      ).join("");
+    function drawAgent() { document.getElementById("agentTrace").innerHTML = AGENT_STEPS.slice(0, agentIdx).map(s => `<div class="step-card"><strong>${s.k}:</strong> ${s.v}</div>`).join(""); }
+    document.getElementById("agentStepBtn").addEventListener("click", () => { if (agentIdx < AGENT_STEPS.length) agentIdx++; drawAgent(); });
+    document.getElementById("agentResetBtn").addEventListener("click", () => { agentIdx = 1; drawAgent(); });
+
+    // Stage 6: Personalised Roadmap + Interviews
+    function updatePlan() {
+      const lvl = document.getElementById("pLevel").value, role = document.getElementById("pRole").value;
+      const startMap = {
+        zero: "Start at Stage 1 (Foundations) → Stage 2 (Python & Classical ML) before touching LLMs.",
+        python: "Skim Stage 1 → Focus on Stage 2 (scikit-learn & evals) → Stage 3 (PyTorch).",
+        ml: "Jump to Stage 4 (LLMs & LoRA) → Stage 5 (RAG, Agents & Evals)."
+      };
+      const roleMap = {
+        genai: "Build: Evaluated RAG Q&A with reranking & citations + Tool-Calling Agent.",
+        aiml: "Build: End-to-end PyTorch/scikit-learn pipeline + deployed API with monitoring.",
+        ds: "Build: SQL + Tabular ML (XGBoost/SHAP) + error-analysis report.",
+        research: "Build: Re-implement Attention & LoRA from scratch in PyTorch + ablation study.",
+        auto: "Build: Multi-step agent workflow with structured JSON + cost/latency logging."
+      };
+      document.getElementById("pPlanOut").innerHTML = `<strong>Your Path:</strong> ${startMap[lvl]}<br /><strong>Target Capstone:</strong> ${roleMap[role]}`;
     }
 
-    // Stage 8: Confusion Matrix & Bias-Variance
-    function drawCM() {
-      const tp = Number(document.getElementById("tpSlider").value);
-      const fp = Number(document.getElementById("fpSlider").value);
-      const fn = Number(document.getElementById("fnSlider").value);
-      const tn = Number(document.getElementById("tnSlider").value);
-      document.getElementById("tpLbl").textContent = tp;
-      document.getElementById("fpLbl").textContent = fp;
-      document.getElementById("fnLbl").textContent = fn;
-      document.getElementById("tnLbl").textContent = tn;
-      const tot = tp + fp + fn + tn || 1;
-      const acc = (tp + tn) / tot;
-      const prec = (tp + fp) ? tp / (tp + fp) : 0;
-      const rec = (tp + fn) ? tp / (tp + fn) : 0;
-      const f1 = (prec + rec) ? (2 * prec * rec) / (prec + rec) : 0;
-      document.getElementById("cmVisual").innerHTML = `
-        <table class="attn" style="margin-bottom:10px;">
-          <tr><th></th><th>Pred +</th><th>Pred -</th></tr>
-          <tr><th>Actual +</th><td style="background:rgba(52,211,153,0.28);">TP: ${tp}</td><td style="background:rgba(248,113,113,0.28);">FN: ${fn}</td></tr>
-          <tr><th>Actual -</th><td style="background:rgba(251,191,36,0.28);">FP: ${fp}</td><td style="background:rgba(56,189,248,0.25);">TN: ${tn}</td></tr>
-        </table>
-        <div class="stat">Acc: ${(acc*100).toFixed(1)}% | Prec: ${(prec*100).toFixed(1)}% | Recall: ${(rec*100).toFixed(1)}% | F1: ${(f1*100).toFixed(1)}%</div>
-      `;
-      const cs = document.getElementById("cmChallengeStatus");
-      if (acc >= 0.85 && rec <= 0.10) { cs.textContent = "SOLVED ✓ (High Accuracy + Zero/Low Recall trap!)"; cs.style.color = "var(--green)"; }
-      else { cs.textContent = "Pending (try high TN, low TP, high FN)"; cs.style.color = "var(--amber)"; }
-    }
-
-    function drawBV() {
-      const c = Number(document.getElementById("bvSlider").value);
-      document.getElementById("bvLbl").textContent = c;
-      const trainErr = Math.max(2, 42 * Math.exp(-0.35 * c));
-      const testErr = trainErr + 1.2 * Math.pow(Math.max(0, c - 4), 1.7) + (c < 4 ? (4 - c) * 5 : 0);
-      const zone = c <= 3 ? "Underfitting (High Bias)" : (c >= 7 ? "Overfitting (High Variance)" : "Sweet Spot (Balanced)");
-      document.getElementById("bvStats").textContent = `Regime: ${zone} | Train Err: ${trainErr.toFixed(1)}% | Test Err: ${testErr.toFixed(1)}%`;
-      const ctx = document.getElementById("bvCanvas").getContext("2d");
-      ctx.clearRect(0, 0, 440, 240);
-      const toX = x => 30 + (x - 1) * 42;
-      const toY = e => 210 - Math.min(e, 55) * 3.3;
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.beginPath();
-      for (let x = 1; x <= 10; x += 0.25) {
-        const te = Math.max(2, 42 * Math.exp(-0.35 * x));
-        x === 1 ? ctx.moveTo(toX(x), toY(te)) : ctx.lineTo(toX(x), toY(te));
-      }
-      ctx.stroke();
-      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.5; ctx.beginPath();
-      for (let x = 1; x <= 10; x += 0.25) {
-        const tr = Math.max(2, 42 * Math.exp(-0.35 * x));
-        const ts = tr + 1.2 * Math.pow(Math.max(0, x - 4), 1.7) + (x < 4 ? (4 - x) * 5 : 0);
-        x === 1 ? ctx.moveTo(toX(x), toY(ts)) : ctx.lineTo(toX(x), toY(ts));
-      }
-      ctx.stroke();
-      ctx.fillStyle = "#f87171"; ctx.beginPath(); ctx.arc(toX(c), toY(testErr), 6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#9ca3af"; ctx.font = "11px monospace";
-      ctx.fillText("Blue: Train Error  |  Amber: Test Error", 110, 20);
-    }
-
-    // Stage 9: Interview Q&As
     const INTERVIEW_QS = [
-      ["When should you use RAG vs Fine-Tuning (LoRA)?", "Use RAG for fresh or private facts (daily circulars, user docs). Use LoRA/SFT to teach consistent output format, tone, or domain style."],
-      ["Why is Accuracy misleading on imbalanced datasets?", "If 99% of transactions are valid, predicting 'valid' always scores 99% accuracy while missing 100% of fraud (Recall = 0)."],
-      ["How does GQA (Grouped-Query Attention) save VRAM?", "Multiple Query heads share fewer Key/Value heads, shrinking the KV-cache linearly with context length."],
-      ["Why does ReLU sometimes 'die' during training?", "If a neuron's pre-activation z <= 0 for all samples, its gradient is 0, so weights stop updating."],
-      ["What is the Bias–Variance tradeoff?", "High bias means an overly simple model underfits; high variance means an overly complex model memorizes noise and overfits."],
-      ["Why do LLMs use subword tokenization (BPE) instead of characters or whole words?", "Subwords keep vocabulary size bounded (~32k–128k) while still handling unseen words and shorter sequence lengths than characters."]
+      ["When should you combine RAG and Fine-Tuning (LoRA)?", "RAG injects fresh/private facts with citations; LoRA adapts output format, tone, or domain reasoning. Production systems often use both."],
+      ["Why does 4-bit quantization not reduce total inference VRAM by 4×?", "4-bit shrinks model weight storage ~4×, but KV-cache and activations still scale with context length and batch size."],
+      ["Why is Accuracy misleading on imbalanced datasets?", "If 99% of transactions are valid, predicting 'valid' always scores 99% accuracy while achieving 0% recall on fraud."],
+      ["How do RLHF and DPO relate after SFT?", "Both align model preferences after SFT—RLHF trains a reward model + PPO, while DPO optimizes preferences directly without a separate reward model."],
+      ["Why does ReLU sometimes 'die' during training?", "When pre-activation z <= 0 for all inputs, gradient is 0 and weights stop updating."]
     ];
     document.getElementById("iqList").innerHTML = INTERVIEW_QS.map(([q, a]) => `
       <div class="quiz" style="margin-top:8px;">
@@ -660,14 +595,9 @@
       </div>
     `).join("");
 
+    ["aDeg", "bDeg", "bMag"].forEach(id => document.getElementById(id).addEventListener("input", drawVecLab));
     ["tpSlider","fpSlider","fnSlider","tnSlider"].forEach(id => document.getElementById(id).addEventListener("input", drawCM));
     document.getElementById("bvSlider").addEventListener("input", drawBV);
-    drawCM(); drawBV();
-
-    document.getElementById("agentStepBtn").addEventListener("click", () => { if (agentIdx < AGENT_STEPS.length) agentIdx++; drawAgent(); });
-    document.getElementById("agentResetBtn").addEventListener("click", () => { agentIdx = 1; drawAgent(); });
-
-    ["aDeg", "bDeg", "bMag"].forEach(id => document.getElementById(id).addEventListener("input", drawVecLab));
     document.getElementById("lrSlider").addEventListener("input", drawGD);
     ["nnX", "nnW1", "nnW2", "nnRelu"].forEach(id => document.getElementById(id).addEventListener("input", drawNN));
     document.getElementById("tokInput").addEventListener("input", drawTokens);
@@ -676,65 +606,10 @@
     ["tempSlider", "logitSlider"].forEach(id => document.getElementById(id).addEventListener("input", drawSoftmax));
     ["modelSize", "quantBits", "ctxSlider"].forEach(id => document.getElementById(id).addEventListener("input", drawVRAM));
     ["ragSize", "ragOv"].forEach(id => document.getElementById(id).addEventListener("input", drawRAG));
+    ["pLevel", "pRole"].forEach(id => document.getElementById(id).addEventListener("change", updatePlan));
 
-    // Stage 8: K-Means & Linear Regression Canvas
-    let mlPoints = [];
-    let mlCentroids = [];
-    let mlShowReg = false;
-    function resetML() {
-      mlPoints = [];
-      for (let i = 0; i < 18; i++) {
-        const c = i % 2;
-        const bx = c === 0 ? 180 : 450, by = c === 0 ? 160 : 80;
-        mlPoints.push({ x: bx + (Math.random() - 0.5) * 140, y: by + (Math.random() - 0.5) * 90, cluster: -1 });
-      }
-      mlCentroids = [{ x: 100, y: 50 }, { x: 540, y: 190 }];
-      mlShowReg = false;
-      drawML();
-    }
-    function drawML() {
-      const ctx = document.getElementById("mlCanvas").getContext("2d");
-      ctx.clearRect(0, 0, 640, 240);
-      if (mlShowReg && mlPoints.length) {
-        const mx = mlPoints.reduce((s, p) => s + p.x, 0) / mlPoints.length;
-        const my = mlPoints.reduce((s, p) => s + p.y, 0) / mlPoints.length;
-        let num = 0, den = 0;
-        mlPoints.forEach(p => { num += (p.x - mx) * (p.y - my); den += (p.x - mx) ** 2; });
-        const slope = den ? num / den : 0, intercept = my - slope * mx;
-        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(0, intercept); ctx.lineTo(640, slope * 640 + intercept); ctx.stroke();
-      }
-      const cols = ["#9ca3af", "#34d399", "#fbbf24"];
-      mlPoints.forEach(p => {
-        ctx.fillStyle = cols[p.cluster + 1];
-        ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
-      });
-      mlCentroids.forEach((c, idx) => {
-        ctx.strokeStyle = idx === 0 ? "#34d399" : "#fbbf24"; ctx.lineWidth = 3;
-        ctx.strokeRect(c.x - 7, c.y - 7, 14, 14);
-      });
-    }
-    document.getElementById("mlRegBtn").addEventListener("click", () => { mlShowReg = !mlShowReg; drawML(); });
-    document.getElementById("mlKmeansBtn").addEventListener("click", () => {
-      mlPoints.forEach(p => {
-        const d0 = Math.hypot(p.x - mlCentroids[0].x, p.y - mlCentroids[0].y);
-        const d1 = Math.hypot(p.x - mlCentroids[1].x, p.y - mlCentroids[1].y);
-        p.cluster = d0 <= d1 ? 0 : 1;
-      });
-      [0, 1].forEach(k => {
-        const grp = mlPoints.filter(p => p.cluster === k);
-        if (grp.length) {
-          mlCentroids[k].x = grp.reduce((s, p) => s + p.x, 0) / grp.length;
-          mlCentroids[k].y = grp.reduce((s, p) => s + p.y, 0) / grp.length;
-        }
-      });
-      drawML();
-    });
-    document.getElementById("mlResetBtn").addEventListener("click", resetML);
-    resetML();
-
-    updateProgressUI();
-    drawVecLab(); drawGD(); drawNN(); drawTokens(); drawAttn(); drawLoRA(); drawSoftmax(); drawVRAM(); drawRAG(); drawAgent();
+    updateProgressUI(); resetML();
+    drawVecLab(); drawCM(); drawBV(); drawGD(); drawNN(); drawTokens(); drawAttn(); drawLoRA(); drawSoftmax(); drawVRAM(); drawRAG(); drawAgent(); updatePlan();
   </script>
 </body>
 </html>
