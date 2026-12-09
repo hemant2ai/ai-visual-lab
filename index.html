@@ -367,63 +367,7 @@
       const p = loadProgress();
       p[currentStage] = !p[currentStage];
       localStorage.setItem(PROG_KEY, JSON.stringify(p));
-      // Stage 8: K-Means & Linear Regression Canvas
-    let mlPoints = [];
-    let mlCentroids = [];
-    let mlShowReg = false;
-    function resetML() {
-      mlPoints = [];
-      for (let i = 0; i < 18; i++) {
-        const c = i % 2;
-        const bx = c === 0 ? 180 : 450, by = c === 0 ? 160 : 80;
-        mlPoints.push({ x: bx + (Math.random() - 0.5) * 140, y: by + (Math.random() - 0.5) * 90, cluster: -1 });
-      }
-      mlCentroids = [{ x: 100, y: 50 }, { x: 540, y: 190 }];
-      mlShowReg = false;
-      drawML();
-    }
-    function drawML() {
-      const ctx = document.getElementById("mlCanvas").getContext("2d");
-      ctx.clearRect(0, 0, 640, 240);
-      if (mlShowReg && mlPoints.length) {
-        const mx = mlPoints.reduce((s, p) => s + p.x, 0) / mlPoints.length;
-        const my = mlPoints.reduce((s, p) => s + p.y, 0) / mlPoints.length;
-        let num = 0, den = 0;
-        mlPoints.forEach(p => { num += (p.x - mx) * (p.y - my); den += (p.x - mx) ** 2; });
-        const slope = den ? num / den : 0, intercept = my - slope * mx;
-        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(0, intercept); ctx.lineTo(640, slope * 640 + intercept); ctx.stroke();
-      }
-      const cols = ["#9ca3af", "#34d399", "#fbbf24"];
-      mlPoints.forEach(p => {
-        ctx.fillStyle = cols[p.cluster + 1];
-        ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
-      });
-      mlCentroids.forEach((c, idx) => {
-        ctx.strokeStyle = idx === 0 ? "#34d399" : "#fbbf24"; ctx.lineWidth = 3;
-        ctx.strokeRect(c.x - 7, c.y - 7, 14, 14);
-      });
-    }
-    document.getElementById("mlRegBtn").addEventListener("click", () => { mlShowReg = !mlShowReg; drawML(); });
-    document.getElementById("mlKmeansBtn").addEventListener("click", () => {
-      mlPoints.forEach(p => {
-        const d0 = Math.hypot(p.x - mlCentroids[0].x, p.y - mlCentroids[0].y);
-        const d1 = Math.hypot(p.x - mlCentroids[1].x, p.y - mlCentroids[1].y);
-        p.cluster = d0 <= d1 ? 0 : 1;
-      });
-      [0, 1].forEach(k => {
-        const grp = mlPoints.filter(p => p.cluster === k);
-        if (grp.length) {
-          mlCentroids[k].x = grp.reduce((s, p) => s + p.x, 0) / grp.length;
-          mlCentroids[k].y = grp.reduce((s, p) => s + p.y, 0) / grp.length;
-        }
-      });
-      drawML();
-    });
-    document.getElementById("mlResetBtn").addEventListener("click", resetML);
-    resetML();
-
-    updateProgressUI();
+      updateProgressUI();
     });
 
     // Stage 1: Vectors & GD
