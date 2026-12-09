@@ -7,12 +7,12 @@ let data = {};
 async function loadAllData() {
   const v = Date.now();
   const [curriculum, assessments, careers, projects, resources, updates] = await Promise.all([
-    fetch(`./data/curriculum.json?v=${v}`).then(r => r.json()),
-    fetch(`./data/assessments.json?v=${v}`).then(r => r.json()),
-    fetch(`./data/careers.json?v=${v}`).then(r => r.json()),
-    fetch(`./data/projects.json?v=${v}`).then(r => r.json()),
-    fetch(`./data/resources.json?v=${v}`).then(r => r.json()),
-    fetch(`./data/updates.json?v=${v}`).then(r => r.json()),
+    fetch(`./data/curriculum.json?v=${v}`, { cache: "no-store" }).then(r => r.json()),
+    fetch(`./data/assessments.json?v=${v}`, { cache: "no-store" }).then(r => r.json()),
+    fetch(`./data/careers.json?v=${v}`, { cache: "no-store" }).then(r => r.json()),
+    fetch(`./data/projects.json?v=${v}`, { cache: "no-store" }).then(r => r.json()),
+    fetch(`./data/resources.json?v=${v}`, { cache: "no-store" }).then(r => r.json()),
+    fetch(`./data/updates.json?v=${v}`, { cache: "no-store" }).then(r => r.json()),
   ]);
   data = { curriculum, assessments, careers, projects, resources, updates };
 }
@@ -65,7 +65,7 @@ function renderCurriculum() {
                   <option value="mastered" ${stMod === "mastered" ? "selected" : ""}>Mastered</option>
                 </select>
                 <button class="btn btn-ghost btn-sm toggle-bm" data-mid="${m.id}">${bookmarked ? "★ Saved" : "☆ Bookmark"}</button>
-                <a class="btn btn-ghost btn-sm" href="${m.notebook}" target="_blank" rel="noopener">Notebook ↗</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/hemant2ai/ai-visual-lab/blob/main/${m.notebook}" target="_blank" rel="noopener">Notebook ↗</a>
               </div>
             </div>
           `;
@@ -154,6 +154,8 @@ function renderAssessments() {
       appState.quizzes[qid] = (idx === q.answer);
       if (!appState.quizzes[qid] && !appState.revision.includes(q.concept)) {
         appState.revision.push(q.concept);
+      } else if (appState.quizzes[qid]) {
+        appState.revision = appState.revision.filter(c => c !== q.concept);
       }
       saveState(appState);
       renderAssessments();
