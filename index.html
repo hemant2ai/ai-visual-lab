@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Visual Lab — Interactive AI Labs &amp; Visual Roadmap</title>
+  <style>
+    :root {
+      --bg: #090e1a;
+      --card: #111827;
+      --surface: #0f172a;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; }
+    header h1 { margin: 0 0 4px; font-size: 1.85rem; }
+    header p { margin: 0; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    canvas { width: 100%; max-width: 440px; height: 320px; background: #020617; border: 1px solid var(--border); border-radius: 10px; display: block; }
+    label { display: block; margin: 10px 0 4px; font-size: 0.88rem; color: var(--muted); }
+    input[type="range"], select { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px; }
+    .stat { font-family: var(--mono); font-size: 1rem; color: var(--green); margin: 8px 0; }
+    .predict { background: rgba(251, 191, 36, 0.08); border-left: 3px solid var(--amber); padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.88rem; }
+    .bar-row { display: grid; grid-template-columns: 70px 1fr 60px; gap: 10px; align-items: center; margin: 8px 0; font-family: var(--mono); font-size: 0.85rem; }
+    .bar-bg { background: var(--surface); height: 18px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { background: var(--green); height: 100%; transition: width 0.15s; }
+    table.attn { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.84rem; }
+    table.attn th, table.attn td { border: 1px solid var(--border); padding: 10px; text-align: center; }
+    .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+    .res-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .res-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .res-card a:hover { text-decoration: underline; }
+    .meta { color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>AI Visual Lab</h1>
+        <p>Learn AI concepts interactively in your browser — paired with 5 runnable Jupyter notebooks and 15 top visual explainers.</p>
+      </div>
+      <a class="tab" href="https://github.com/hemant2ai/ai-visual-lab" target="_blank" rel="noopener" style="text-decoration:none;">View Notebooks on GitHub ↗</a>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="lab1">1. Dot Product &amp; Cosine</button>
+      <button class="tab" data-tab="lab2">2. Softmax &amp; Temperature</button>
+      <button class="tab" data-tab="lab3">3. Gradient Descent</button>
+      <button class="tab" data-tab="lab4">4. Self-Attention Matrix</button>
+      <button class="tab" data-tab="lab5">5. KV-Cache &amp; VRAM</button>
+      <button class="tab" data-tab="roadmap">Curated Visual Explainers (15)</button>
+    </div>
+
+    <!-- Lab 1 -->
+    <section id="lab1" class="panel active">
+      <div class="predict"><strong>Predict before playing:</strong> Rotate Vector B to 90° from Vector A. What happens to the dot product and cosine similarity?</div>
+      <div class="grid-2">
+        <div>
+          <label>Vector A Angle (<span id="aDegLbl">20</span>°)</label>
+          <input id="aDeg" type="range" min="0" max="360" value="20" />
+          <label>Vector B Angle (<span id="bDegLbl">65</span>°)</label>
+          <input id="bDeg" type="range" min="0" max="360" value="65" />
+          <label>Vector B Magnitude (<span id="bMagLbl">1.5</span>)</label>
+          <input id="bMag" type="range" min="0.5" max="2.5" step="0.1" value="1.5" />
+          <div class="stat" id="vecStats"></div>
+          <div class="meta">Notice: scaling Vector B changes the <strong>Dot Product</strong>, but <strong>Cosine Similarity</strong> only depends on the angle between them.</div>
+        </div>
+        <canvas id="vecCanvas" width="440" height="320"></canvas>
+      </div>
+    </section>
+
+    <!-- Lab 2 -->
+    <section id="lab2" class="panel">
+      <div class="predict"><strong>Predict before playing:</strong> Lower Temperature toward <code>0.1</code> — does the top token steal almost 100% probability?</div>
+      <label>Temperature T = <strong id="tempLbl">1.00</strong></label>
+      <input id="tempSlider" type="range" min="0.1" max="2.5" step="0.05" value="1.0" />
+      <label>Top Token ("cat") Logit = <strong id="logitLbl">2.5</strong></label>
+      <input id="logitSlider" type="range" min="-1.0" max="5.0" step="0.1" value="2.5" />
+      <div id="softmaxBars" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- Lab 3 -->
+    <section id="lab3" class="panel">
+      <div class="predict"><strong>Predict before playing:</strong> On <code>L(w) = w²</code>, what happens when Learning Rate crosses <code>1.0</code>?</div>
+      <div class="grid-2">
+        <div>
+          <label>Learning Rate (η = <span id="lrLbl">0.18</span>)</label>
+          <input id="lrSlider" type="range" min="0.02" max="1.15" step="0.01" value="0.18" />
+          <div class="stat" id="gdStats"></div>
+          <div class="meta">Try <code>0.50</code> (converges in 1 step), <code>0.90</code> (oscillates), and <code>1.05</code> (explodes).</div>
+        </div>
+        <canvas id="gdCanvas" width="440" height="320"></canvas>
+      </div>
+    </section>
+
+    <!-- Lab 4 -->
+    <section id="lab4" class="panel">
+      <div class="predict"><strong>Predict before playing:</strong> Toggle <strong>Causal Mask</strong> ON — why do future tokens (upper-right triangle) drop to <code>0.00</code>?</div>
+      <label><input id="causalChk" type="checkbox" checked /> Apply Causal Mask (Decoder LLM mode — blocks future tokens)</label>
+      <label>Attention Sharpness / Scaling = <strong id="attnScaleLbl">1.0</strong></label>
+      <input id="attnScale" type="range" min="0.3" max="3.0" step="0.1" value="1.0" />
+      <div id="attnWrap" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- Lab 5 -->
+    <section id="lab5" class="panel">
+      <div class="predict"><strong>Predict before playing:</strong> Switch a 7B model from <code>4k</code> to <code>64k</code> context — watch how fast the KV-Cache grows.</div>
+      <div class="grid-2">
+        <div>
+          <label>Model Size</label>
+          <select id="modelSize">
+            <option value="7">7B Parameters (e.g. Llama-3 8B class)</option>
+            <option value="14">14B Parameters</option>
+            <option value="70">70B Parameters</option>
+          </select>
+          <label>Quantization</label>
+          <select id="quantBits">
+            <option value="4">4-bit (INT4 / Q4_K_M)</option>
+            <option value="8">8-bit (INT8 / FP8)</option>
+            <option value="16" selected>16-bit (FP16 / BF16)</option>
+          </select>
+          <label>Context Length (<span id="ctxLbl">8192</span> tokens)</label>
+          <input id="ctxSlider" type="range" min="1024" max="131072" step="1024" value="8192" />
+        </div>
+        <div>
+          <div class="stat" id="vramOut"></div>
+          <div class="meta">Formula uses GQA-8 FP16 KV-cache (<code>2 × 2 × layers × kv_heads × head_dim × context</code>) plus model weights.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="panel">
+      <strong>15 Best External Visual &amp; Interactive AI Explainers (Grouped by Depth)</strong>
+      <div class="res-grid">
+        <div class="res-card"><a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Transformer Explainer ↗</a><div class="meta">Run GPT-2 in your browser step by step.</div></div>
+        <div class="res-card"><a href="https://bbycroft.net/llm" target="_blank" rel="noopener">Brendan Bycroft LLM 3D ↗</a><div class="meta">3D walkthrough of every layer &amp; matrix op.</div></div>
+        <div class="res-card"><a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener">3Blue1Brown Neural Networks ↗</a><div class="meta">Animated intuition for backprop &amp; attention.</div></div>
+        <div class="res-card"><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">The Illustrated Transformer ↗</a><div class="meta">Jay Alammar's classic visual architecture guide.</div></div>
+        <div class="res-card"><a href="https://playground.tensorflow.org/" target="_blank" rel="noopener">TensorFlow Playground ↗</a><div class="meta">Train a small neural net live in your browser.</div></div>
+        <div class="res-card"><a href="https://pair.withgoogle.com/explorables/" target="_blank" rel="noopener">Google PAIR AI Explorables ↗</a><div class="meta">Interactive essays on fairness, privacy &amp; behavior.</div></div>
+        <div class="res-card"><a href="https://distill.pub/" target="_blank" rel="noopener">Distill.pub ↗</a><div class="meta">Interactive research articles on ML mechanisms.</div></div>
+        <div class="res-card"><a href="https://www.abhik.ai/" target="_blank" rel="noopener">Abhik Sarkar Visualizations ↗</a><div class="meta">Visual explainers on core ML concepts.</div></div>
+        <div class="res-card"><a href="https://magazine.sebastianraschka.com/p/visual-attention-variants" target="_blank" rel="noopener">Visual Attention Variants ↗</a><div class="meta">MHA, GQA, MQA, and MLA compared visually.</div></div>
+        <div class="res-card"><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts" target="_blank" rel="noopener">Visual Guide to MoE ↗</a><div class="meta">50+ visuals on Mixture-of-Experts routing.</div></div>
+        <div class="res-card"><a href="https://handbook.modular.com/" target="_blank" rel="noopener">Modular LLM Inference Handbook ↗</a><div class="meta">Production LLM serving calculators &amp; visualizers.</div></div>
+        <div class="res-card"><a href="https://apple.github.io/embedding-atlas/" target="_blank" rel="noopener">Apple Embedding Atlas ↗</a><div class="meta">Explore high-dimensional embeddings interactively.</div></div>
+        <div class="res-card"><a href="https://poloclub.github.io/diffusion-explainer/" target="_blank" rel="noopener">Diffusion Explainer ↗</a><div class="meta">See text-to-image denoising step by step.</div></div>
+        <div class="res-card"><a href="https://www.neuronpedia.org/" target="_blank" rel="noopener">Neuronpedia ↗</a><div class="meta">Inspect sparse autoencoder features inside LLMs.</div></div>
+        <div class="res-card"><a href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener">Seeing Theory (Brown) ↗</a><div class="meta">Visual probability &amp; statistics foundations.</div></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Tabs
+    document.querySelectorAll(".tab[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab[data-tab]").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Lab 1: Dot & Cosine
+    function drawVecLab() {
+      const aDeg = Number(document.getElementById("aDeg").value);
+      const bDeg = Number(document.getElementById("bDeg").value);
+      const bMag = Number(document.getElementById("bMag").value);
+      document.getElementById("aDegLbl").textContent = aDeg;
+      document.getElementById("bDegLbl").textContent = bDeg;
+      document.getElementById("bMagLbl").textContent = bMag.toFixed(1);
+
+      const ar = aDeg * Math.PI / 180, br = bDeg * Math.PI / 180;
+      const ax = Math.cos(ar), ay = Math.sin(ar);
+      const bx = bMag * Math.cos(br), by = bMag * Math.sin(br);
+      const dot = ax * bx + ay * by;
+      const cos = dot / (Math.hypot(ax, ay) * Math.hypot(bx, by));
+      document.getElementById("vecStats").textContent = `Dot Product: ${dot.toFixed(3)}   |   Cosine Similarity: ${cos.toFixed(3)}`;
+
+      const ctx = document.getElementById("vecCanvas").getContext("2d");
+      ctx.clearRect(0, 0, 440, 320);
+      const cx = 220, cy = 160, sc = 52;
+      ctx.strokeStyle = "#1f2937"; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(440, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, 320); ctx.stroke();
+      function arrow(x, y, col, lbl) {
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + x * sc, cy - y * sc); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx + x * sc, cy - y * sc, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "12px monospace"; ctx.fillText(lbl, cx + x * sc + 8, cy - y * sc);
+      }
+      arrow(ax, ay, "#38bdf8", "A");
+      arrow(bx, by, "#34d399", "B");
+    }
+
+    // Lab 2: Softmax
+    function drawSoftmax() {
+      const T = Number(document.getElementById("tempSlider").value);
+      const topZ = Number(document.getElementById("logitSlider").value);
+      document.getElementById("tempLbl").textContent = T.toFixed(2);
+      document.getElementById("logitLbl").textContent = topZ.toFixed(1);
+      const tokens = ["cat", "dog", "bird", "fish"];
+      const logits = [topZ, 1.2, 0.4, -0.5];
+      const scaled = logits.map(z => z / T);
+      const m = Math.max(...scaled);
+      const exps = scaled.map(z => Math.exp(z - m));
+      const sum = exps.reduce((a, b) => a + b, 0);
+      const probs = exps.map(e => e / sum);
+      document.getElementById("softmaxBars").innerHTML = tokens.map((tok, i) => `
+        <div class="bar-row">
+          <span>${tok}</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:${(probs[i] * 100).toFixed(1)}%"></div></div>
+          <span>${(probs[i] * 100).toFixed(1)}%</span>
+        </div>
+      `).join("");
+    }
+
+    // Lab 3: Gradient Descent
+    function drawGD() {
+      const lr = Number(document.getElementById("lrSlider").value);
+      document.getElementById("lrLbl").textContent = lr.toFixed(2);
+      let w = 4.0;
+      const pts = [{ w, l: w * w }];
+      for (let i = 0; i < 12; i++) {
+        w = w - lr * (2 * w);
+        pts.push({ w, l: w * w });
+      }
+      const last = pts[pts.length - 1];
+      document.getElementById("gdStats").textContent = `After 12 steps: w = ${last.w.toFixed(3)}   |   Loss = ${last.l.toFixed(3)}`;
+
+      const ctx = document.getElementById("gdCanvas").getContext("2d");
+      ctx.clearRect(0, 0, 440, 320);
+      const toX = x => 220 + x * 36;
+      const toY = y => 290 - Math.min(y, 25) * 10;
+      ctx.strokeStyle = "#4b5563"; ctx.lineWidth = 2; ctx.beginPath();
+      for (let x = -5; x <= 5; x += 0.2) {
+        if (x === -5) ctx.moveTo(toX(x), toY(x * x));
+        else ctx.lineTo(toX(x), toY(x * x));
+      }
+      ctx.stroke();
+      ctx.strokeStyle = "#f59e0b"; ctx.fillStyle = "#ef4444"; ctx.lineWidth = 2; ctx.beginPath();
+      pts.forEach((p, idx) => {
+        if (idx === 0) ctx.moveTo(toX(p.w), toY(p.l));
+        else ctx.lineTo(toX(p.w), toY(p.l));
+      });
+      ctx.stroke();
+      pts.forEach(p => { ctx.beginPath(); ctx.arc(toX(p.w), toY(p.l), 4, 0, Math.PI * 2); ctx.fill(); });
+    }
+
+    // Lab 4: Self-Attention
+    function drawAttn() {
+      const causal = document.getElementById("causalChk").checked;
+      const scale = Number(document.getElementById("attnScale").value);
+      document.getElementById("attnScaleLbl").textContent = scale.toFixed(1);
+      const tokens = ["The", "cat", "sat", "down"];
+      const base = [
+        [2.0, 0.5, 0.2, 0.1],
+        [1.2, 2.2, 0.6, 0.3],
+        [0.3, 1.8, 2.1, 0.9],
+        [0.2, 0.7, 1.9, 2.3],
+      ];
+      let html = `<table class="attn"><tr><th>Q \\ K</th>${tokens.map(t => `<th>${t}</th>`).join("")}</tr>`;
+      base.forEach((row, i) => {
+        const logits = row.map((v, j) => (causal && j > i) ? -1e9 : v * scale);
+        const m = Math.max(...logits);
+        const exps = logits.map(v => Math.exp(v - m));
+        const s = exps.reduce((a, b) => a + b, 0);
+        const probs = exps.map(e => e / s);
+        html += `<tr><th>${tokens[i]}</th>${probs.map(p => `<td style="background:rgba(52,211,153,${(p * 0.75).toFixed(2)})">${p.toFixed(2)}</td>`).join("")}</tr>`;
+      });
+      html += `</table>`;
+      document.getElementById("attnWrap").innerHTML = html;
+    }
+
+    // Lab 5: VRAM
+    function drawVRAM() {
+      const p = Number(document.getElementById("modelSize").value);
+      const bits = Number(document.getElementById("quantBits").value);
+      const ctx = Number(document.getElementById("ctxSlider").value);
+      document.getElementById("ctxLbl").textContent = ctx;
+      const layers = p >= 70 ? 80 : (p >= 14 ? 40 : 32);
+      const weights = (p * 1e9 * (bits / 8)) / 1e9;
+      const kv = (2 * 2 * layers * 8 * 128 * ctx) / 1e9;
+      document.getElementById("vramOut").innerHTML = `
+        Model Weights: ${weights.toFixed(2)} GB<br />
+        KV-Cache (FP16): ${kv.toFixed(2)} GB<br />
+        <strong>Total Estimated VRAM: ${(weights + kv).toFixed(2)} GB</strong>
+      `;
+    }
+
+    ["aDeg", "bDeg", "bMag"].forEach(id => document.getElementById(id).addEventListener("input", drawVecLab));
+    ["tempSlider", "logitSlider"].forEach(id => document.getElementById(id).addEventListener("input", drawSoftmax));
+    document.getElementById("lrSlider").addEventListener("input", drawGD);
+    ["causalChk", "attnScale"].forEach(id => document.getElementById(id).addEventListener("input", drawAttn));
+    ["modelSize", "quantBits", "ctxSlider"].forEach(id => document.getElementById(id).addEventListener("input", drawVRAM));
+
+    drawVecLab(); drawSoftmax(); drawGD(); drawAttn(); drawVRAM();
+  </script>
+</body>
+</html>
