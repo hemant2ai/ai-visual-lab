@@ -13,6 +13,17 @@
     },
     {
       "id": "q2",
+      "stage": 1,
+      "difficulty": "Beginner",
+      "type": "true_false",
+      "concept": "AI vs ML vs LLMs",
+      "prompt": "True or False: Every production AI system requires a Large Language Model (LLM).",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explanation": "False. Many production systems use deterministic rules, logistic regression, or gradient-boosted trees because they are faster, cheaper, and easier to audit."
+    },
+    {
+      "id": "q3",
       "stage": 2,
       "difficulty": "Beginner",
       "type": "mcq",
@@ -20,10 +31,10 @@
       "prompt": "Why must StandardScaler.fit() be called ONLY on X_train and never on X_test?",
       "options": ["To make training faster", "To prevent test distribution statistics from leaking into training", "Because scikit-learn forbids scaling X_test", "To reduce disk storage"],
       "answer": 1,
-      "explanation": "Fitting on X_test leaks future/unseen distribution info (mean/std) into training, inflating validation metrics artificially."
+      "explanation": "Fitting on X_test leaks unseen distribution info (mean/std) into training, inflating validation metrics artificially."
     },
     {
-      "id": "q3",
+      "id": "q4",
       "stage": 2,
       "difficulty": "Intermediate",
       "type": "mcq",
@@ -34,18 +45,51 @@
       "explanation": "It gets 99% of negatives right (TN=99, FP=0) so Accuracy=99%, but catches zero fraud cases (TP=0, FN=1) so Recall=0%."
     },
     {
-      "id": "q4",
+      "id": "q5",
+      "stage": 2,
+      "difficulty": "Intermediate",
+      "type": "mcq",
+      "concept": "Reinforcement Learning Exploration",
+      "prompt": "In Q-learning, what happens if exploration epsilon is set to 0.0 from the very first step?",
+      "options": ["The agent always finds the global optimum faster", "The agent never tries unexplored actions and can get stuck in a suboptimal path", "Rewards double automatically", "Grid-World stops updating"],
+      "answer": 1,
+      "explanation": "Without exploration (epsilon > 0), an agent greedily repeats its initial estimate and may miss higher-reward paths."
+    },
+    {
+      "id": "q6",
       "stage": 3,
       "difficulty": "Intermediate",
       "type": "mcq",
       "concept": "Backpropagation & ReLU",
-      "prompt": "In a 2-layer ReLU network, if pre-activation z₁ is negative for every training example, what happens to dL/dW₁?",
-      "options": ["It explodes toward infinity", "It becomes 0 and W₁ stops updating (Dying ReLU)", "It doubles every epoch", "PyTorch automatically switches to Sigmoid"],
+      "prompt": "In a 2-layer ReLU network, if pre-activation z1 is negative for every training example, what happens to dL/dW1?",
+      "options": ["It explodes toward infinity", "It becomes 0 and W1 stops updating (Dying ReLU)", "It doubles every epoch", "PyTorch automatically switches to Sigmoid"],
       "answer": 1,
-      "explanation": "ReLU'(z) = 0 for z <= 0, which zeroes out the backward gradient flowing to W₁."
+      "explanation": "ReLU'(z) = 0 for z <= 0, which zeroes out the backward gradient flowing to W1."
     },
     {
-      "id": "q5",
+      "id": "q7",
+      "stage": 3,
+      "difficulty": "Intermediate",
+      "type": "mcq",
+      "concept": "PyTorch Training Loop",
+      "prompt": "What happens if you forget optimizer.zero_grad() inside a PyTorch training loop?",
+      "options": ["Gradients reset automatically", "Gradients accumulate across batches, corrupting updates", "Loss becomes NaN immediately", "The model switches to eval mode"],
+      "answer": 1,
+      "explanation": "PyTorch accumulates .grad tensors by default; zero_grad() clears previous batch gradients before backward()."
+    },
+    {
+      "id": "q8",
+      "stage": 4,
+      "difficulty": "Intermediate",
+      "type": "mcq",
+      "concept": "Subword Tokenization (BPE)",
+      "prompt": "Why can an LLM struggle to count the exact number of 'r' letters in 'strawberry'?",
+      "options": ["It sees subword tokens rather than individual characters", "It lacks a GPU", "Softmax temperature is too low", "Causal masking blocks vowels"],
+      "answer": 0,
+      "explanation": "BPE splits text into multi-character subword tokens, hiding character-level boundaries unless spelled out."
+    },
+    {
+      "id": "q9",
       "stage": 4,
       "difficulty": "Intermediate",
       "type": "mcq",
@@ -56,7 +100,18 @@
       "explanation": "4-bit quantization compresses model weights (~0.5 bytes/param instead of 2 bytes/param in FP16), but long contexts still require substantial KV-cache memory."
     },
     {
-      "id": "q6",
+      "id": "q10",
+      "stage": 5,
+      "difficulty": "Intermediate",
+      "type": "mcq",
+      "concept": "RAG Failure Modes",
+      "prompt": "A RAG chatbot hallucinates despite having the right PDF in its database. What should you inspect FIRST?",
+      "options": ["Switch from Python to Rust", "Check retrieved chunks and Recall@K—did retrieval actually surface the right passage?", "Increase temperature to 2.0", "Retrain the base LLM from scratch"],
+      "answer": 1,
+      "explanation": "Most RAG failures are retrieval/chunking/reranking failures: if the right context never enters the prompt, the LLM cannot cite it."
+    },
+    {
+      "id": "q11",
       "stage": 5,
       "difficulty": "Advanced",
       "type": "mcq",
@@ -65,6 +120,17 @@
       "options": ["When the exact sequence of steps is known upfront and reliability/cost matter", "Never—autonomous agents are always better", "Only when you have no API key", "When you want higher latency"],
       "answer": 0,
       "explanation": "Deterministic pipelines are cheaper, faster, easier to test, and avoid unbounded tool-loop failures when the workflow steps are fixed."
+    },
+    {
+      "id": "q12",
+      "stage": 6,
+      "difficulty": "Intermediate",
+      "type": "mcq",
+      "concept": "RAG vs LoRA",
+      "prompt": "When should you combine RAG and LoRA Fine-Tuning?",
+      "options": ["When you need both fresh/cited external facts (RAG) and strict domain style/format (LoRA)", "Never—they cannot be used together", "Only for image diffusion", "When you have zero evaluation data"],
+      "answer": 0,
+      "explanation": "RAG and LoRA solve complementary problems: RAG injects dynamic knowledge with citations while LoRA adapts behavior and output structure."
     }
   ]
 }

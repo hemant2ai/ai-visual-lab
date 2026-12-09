@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Visual Lab — From Zero to AI Engineer</title>
-  <link rel="stylesheet" href="./css/styles.css?v=20261210a" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261210b" />
 </head>
 <body>
   <header class="topbar">
@@ -69,9 +69,9 @@
       <div class="card" style="margin-bottom:16px;">
         <strong>Personalise Your Path</strong>
         <div class="grid-3" style="margin-top:8px;">
-          <div><label>Starting Level</label><select id="profLevel"><option value="zero">Zero Coding / AI</option><option value="python">Know Python</option><option value="ml">Know Classical ML</option></select></div>
-          <div><label>Target Role</label><select id="profRole"><option value="llm">LLM App Developer</option><option value="genai">Generative AI Engineer</option><option value="aiml">AI / ML Engineer</option><option value="ds">Data Scientist</option><option value="research">DL / AI Research</option><option value="auto">AI Product &amp; Automation</option></select></div>
-          <div><label>Weekly Study Hours</label><select id="profHours"><option value="3">3 hrs / week</option><option value="5">5 hrs / week</option><option value="10">10+ hrs / week</option></select></div>
+          <div><label for="profLevel">Starting Level</label><select id="profLevel"><option value="zero">Zero Coding / AI</option><option value="python">Know Python</option><option value="ml">Know Classical ML</option></select></div>
+          <div><label for="profRole">Target Role</label><select id="profRole"><option value="llm">LLM App Developer</option><option value="genai">Generative AI Engineer</option><option value="aiml">AI / ML Engineer</option><option value="ds">Data Scientist</option><option value="research">DL / AI Research</option><option value="auto">AI Product &amp; Automation</option></select></div>
+          <div><label for="profHours">Weekly Study Hours</label><select id="profHours"><option value="3">3 hrs / week</option><option value="5">5 hrs / week</option><option value="10">10+ hrs / week</option></select></div>
         </div>
         <div id="personalPlanOut" class="box" style="margin-top:8px;"></div>
       </div>
@@ -85,9 +85,9 @@
         <div class="card">
           <h3>1. Vectors &amp; Cosine Similarity</h3>
           <label>A Angle (<span id="aDegLbl">20</span>°) · B Angle (<span id="bDegLbl">65</span>°) · B Length (<span id="bMagLbl">1.5</span>)</label>
-          <input id="aDeg" type="range" min="0" max="360" value="20" />
-          <input id="bDeg" type="range" min="0" max="360" value="65" />
-          <input id="bMag" type="range" min="0.5" max="2.5" step="0.1" value="1.5" />
+          <input id="aDeg" type="range" min="0" max="360" value="20" aria-label="Vector A angle in degrees" />
+          <input id="bDeg" type="range" min="0" max="360" value="65" aria-label="Vector B angle in degrees" />
+          <input id="bMag" type="range" min="0.5" max="2.5" step="0.1" value="1.5" aria-label="Vector B magnitude" />
           <div id="vecStats" class="stat"></div>
           <canvas id="vecCanvas" width="440" height="240"></canvas>
         </div>
@@ -95,8 +95,8 @@
         <div class="card">
           <h3>2. Reinforcement Learning: Grid-World</h3>
           <p style="font-size:0.84rem; color:var(--muted);">Goal: reach <code>+10</code> while avoiding <code>-10</code> trap. Adjust exploration ε.</p>
-          <label>Exploration ε (<span id="rlEpsLbl">0.20</span>)</label>
-          <input id="rlEps" type="range" min="0" max="1" step="0.05" value="0.2" />
+          <label for="rlEps">Exploration ε (<span id="rlEpsLbl">0.20</span>)</label>
+          <input id="rlEps" type="range" min="0" max="1" step="0.05" value="0.2" aria-label="Reinforcement learning exploration epsilon" />
           <div id="rlGrid" class="rl-grid"></div>
           <div id="rlStats" class="stat"></div>
           <button id="rlStepBtn" class="btn btn-sm" type="button">Step Agent</button>
@@ -106,17 +106,17 @@
         <div class="card">
           <h3>3. Confusion Matrix &amp; Imbalanced Metrics</h3>
           <label>TP (<span id="tpLbl">80</span>) · FP (<span id="fpLbl">20</span>) · FN (<span id="fnLbl">10</span>) · TN (<span id="tnLbl">90</span>)</label>
-          <input id="tpSlider" type="range" min="0" max="100" value="80" />
-          <input id="fpSlider" type="range" min="0" max="100" value="20" />
-          <input id="fnSlider" type="range" min="0" max="100" value="10" />
-          <input id="tnSlider" type="range" min="0" max="200" value="90" />
+          <input id="tpSlider" type="range" min="0" max="100" value="80" aria-label="True Positives count" />
+          <input id="fpSlider" type="range" min="0" max="100" value="20" aria-label="False Positives count" />
+          <input id="fnSlider" type="range" min="0" max="100" value="10" aria-label="False Negatives count" />
+          <input id="tnSlider" type="range" min="0" max="200" value="90" aria-label="True Negatives count" />
           <div id="cmVisual"></div>
         </div>
 
         <div class="card">
           <h3>4. Bias–Variance U-Curve</h3>
-          <label>Model Complexity (<span id="bvLbl">5</span> / 10)</label>
-          <input id="bvSlider" type="range" min="1" max="10" value="5" />
+          <label for="bvSlider">Model Complexity (<span id="bvLbl">5</span> / 10)</label>
+          <input id="bvSlider" type="range" min="1" max="10" value="5" aria-label="Model complexity level" />
           <div id="bvStats" class="stat"></div>
           <canvas id="bvCanvas" width="440" height="230"></canvas>
         </div>
@@ -133,14 +133,14 @@
 
         <div class="card">
           <h3>6. Gradient Descent &amp; Backprop</h3>
-          <label>Learning Rate (<span id="lrLbl">0.18</span>)</label>
-          <input id="lrSlider" type="range" min="0.02" max="1.15" step="0.01" value="0.18" />
+          <label for="lrSlider">Learning Rate (<span id="lrLbl">0.18</span>)</label>
+          <input id="lrSlider" type="range" min="0.02" max="1.15" step="0.01" value="0.18" aria-label="Gradient descent learning rate" />
           <div id="gdStats" class="stat"></div>
           <canvas id="gdCanvas" width="440" height="230"></canvas>
           <label>2-Layer Net: x (<span id="nnXLbl">1.0</span>) · W₁ (<span id="nnW1Lbl">0.8</span>) · W₂ (<span id="nnW2Lbl">0.7</span>)</label>
-          <input id="nnX" type="range" min="-2" max="2" step="0.1" value="1.0" />
-          <input id="nnW1" type="range" min="-2" max="2" step="0.1" value="0.8" />
-          <input id="nnW2" type="range" min="-2" max="2" step="0.1" value="0.7" />
+          <input id="nnX" type="range" min="-2" max="2" step="0.1" value="1.0" aria-label="Neural network input x" />
+          <input id="nnW1" type="range" min="-2" max="2" step="0.1" value="0.8" aria-label="Neural network weight W1" />
+          <input id="nnW2" type="range" min="-2" max="2" step="0.1" value="0.7" aria-label="Neural network weight W2" />
           <label><input id="nnRelu" type="checkbox" checked /> Enable ReLU</label>
           <div id="nnOut" class="stat"></div>
           <canvas id="nnCanvas" width="440" height="210"></canvas>
@@ -148,10 +148,10 @@
 
         <div class="card">
           <h3>7. BPE Tokenizer &amp; Prompt Lab</h3>
-          <input id="tokInput" type="text" value="JanAushadhi reduces medicine cost for strawberry farmers!" />
+          <input id="tokInput" type="text" value="JanAushadhi reduces medicine cost for strawberry farmers!" aria-label="Text to tokenize with simulated BPE" />
           <div id="tokOut" style="margin:8px 0;"></div>
           <div id="tokStats" class="stat"></div>
-          <label>Prompt Pattern Comparison</label>
+          <label for="promptStyle">Prompt Pattern Comparison</label>
           <select id="promptStyle">
             <option value="zero">Zero-Shot Prompting</option>
             <option value="few">Few-Shot Prompting</option>
@@ -164,21 +164,21 @@
         <div class="card">
           <h3>8. Self-Attention, LoRA, VRAM &amp; RAG</h3>
           <label><input id="causalChk" type="checkbox" checked /> Causal Mask · Sharpness (<span id="attnScaleLbl">1.0</span>)</label>
-          <input id="attnScale" type="range" min="0.3" max="3.0" step="0.1" value="1.0" />
+          <input id="attnScale" type="range" min="0.3" max="3.0" step="0.1" value="1.0" aria-label="Attention sharpness scale" />
           <div id="attnWrap" style="margin:8px 0;"></div>
-          <label>LoRA Rank r (<span id="loraRLbl">8</span>)</label>
-          <input id="loraR" type="range" min="2" max="64" step="2" value="8" />
-          <select id="loraD"><option value="2048">d=2048</option><option value="4096" selected>d=4096</option><option value="8192">d=8192</option></select>
+          <label for="loraR">LoRA Rank r (<span id="loraRLbl">8</span>)</label>
+          <input id="loraR" type="range" min="2" max="64" step="2" value="8" aria-label="LoRA rank r" />
+          <select id="loraD" aria-label="Model hidden dimension"><option value="2048">d=2048</option><option value="4096" selected>d=4096</option><option value="8192">d=8192</option></select>
           <div id="loraOut" class="stat"></div>
           <canvas id="loraCanvas" width="440" height="190"></canvas>
           <label>VRAM Estimator: Size / Quantization / Context (<span id="ctxLbl">8192</span>)</label>
-          <select id="modelSize"><option value="7">7B</option><option value="14">14B</option><option value="70">70B</option></select>
-          <select id="quantBits" style="margin-top:4px;"><option value="4">4-bit Weight Storage</option><option value="8">8-bit</option><option value="16" selected>16-bit</option></select>
-          <input id="ctxSlider" type="range" min="1024" max="131072" step="1024" value="8192" />
+          <select id="modelSize" aria-label="Model parameter count"><option value="7">7B</option><option value="14">14B</option><option value="70">70B</option></select>
+          <select id="quantBits" style="margin-top:4px;" aria-label="Weight quantization bits"><option value="4">4-bit Weight Storage</option><option value="8">8-bit</option><option value="16" selected>16-bit</option></select>
+          <input id="ctxSlider" type="range" min="1024" max="131072" step="1024" value="8192" aria-label="Context length in tokens" />
           <div id="vramOut" class="stat"></div>
           <label>RAG Chunk Size (<span id="ragSizeLbl">85</span>) &amp; Overlap (<span id="ragOvLbl">20</span>)</label>
-          <input id="ragSize" type="range" min="50" max="150" step="5" value="85" />
-          <input id="ragOv" type="range" min="0" max="40" step="5" value="20" />
+          <input id="ragSize" type="range" min="50" max="150" step="5" value="85" aria-label="RAG chunk size in characters" />
+          <input id="ragOv" type="range" min="0" max="40" step="5" value="20" aria-label="RAG chunk overlap in characters" />
           <div id="ragChunks"></div>
         </div>
       </div>
@@ -187,7 +187,7 @@
     <!-- PROJECTS -->
     <section id="view-projects" class="view">
       <h2>Project Portfolio Builder</h2>
-      <p style="color:var(--muted);">Progressive projects with clear deliverables and evaluation rubrics. See <a href="./capstones/README.md" style="color:var(--accent);">capstones/README.md</a> for starter checklists.</p>
+      <p style="color:var(--muted);">Progressive projects with clear deliverables and evaluation rubrics. See <a href="https://github.com/hemant2ai/ai-visual-lab/blob/main/capstones/README.md" target="_blank" rel="noopener" style="color:var(--accent);">capstones/README.md ↗</a> for starter checklists.</p>
       <div id="projectsHost" class="grid-3"></div>
     </section>
 
@@ -216,8 +216,8 @@
     <section id="view-resources" class="view">
       <h2>Searchable Resource Library</h2>
       <div class="grid-2" style="margin-bottom:14px;">
-        <input id="resSearch" type="search" placeholder="Search PyTorch, Transformer, papers, datasets..." />
-        <select id="resTopic"><option value="">All Topics</option></select>
+        <input id="resSearch" type="search" placeholder="Search PyTorch, Transformer, papers, datasets..." aria-label="Search learning resources" />
+        <select id="resTopic" aria-label="Filter resources by topic"><option value="">All Topics</option></select>
       </div>
       <div id="resourcesHost" class="grid-3"></div>
     </section>
@@ -241,6 +241,6 @@
     </section>
   </main>
 
-  <script type="module" src="./js/app.js?v=20261210a"></script>
+  <script type="module" src="./js/app.js?v=20261210b"></script>
 </body>
 </html>
