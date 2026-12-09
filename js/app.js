@@ -1,5 +1,5 @@
-import { exportProgressJSON, loadState, resetState, saveState } from "./state.js";
-import { initVisuals } from "./visuals.js";
+import { exportProgressJSON, loadState, resetState, saveState } from "./state.js?v=20261210a";
+import { initVisuals } from "./visuals.js?v=20261210a";
 
 let appState = loadState();
 let data = {};
