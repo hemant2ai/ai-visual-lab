@@ -1,5 +1,7 @@
 {
   "resources": [
+    {"title": "AI Engineering From Scratch", "publisher": "Rohit Ghumare", "topic": "Deep Code Courses", "difficulty": "Intermediate", "type": "Open-Source Course", "why": "542-lesson code-first curriculum across Python, TS, Rust, Julia & Go—great next step after visual intuition.", "url": "https://github.com/rohitg00/ai-engineering-from-scratch"},
+    {"title": "Neural Networks: Zero to Hero", "publisher": "Andrej Karpathy", "topic": "Deep Code Courses", "difficulty": "Intermediate", "type": "Video + Code", "why": "Build micrograd, makemore, and GPT from scratch in Python.", "url": "https://karpathy.ai/zero-to-hero.html"},
     {"title": "PyTorch Official Tutorials", "publisher": "PyTorch", "topic": "Deep Learning", "difficulty": "Intermediate", "type": "Official Docs", "why": "Authoritative guide to tensors, autograd, and nn.Module.", "url": "https://pytorch.org/tutorials/"},
     {"title": "scikit-learn User Guide", "publisher": "scikit-learn", "topic": "Classical ML", "difficulty": "Beginner", "type": "Official Docs", "why": "Clear explanations and code for regression, trees, clustering, and metrics.", "url": "https://scikit-learn.org/stable/user_guide.html"},
     {"title": "Hugging Face LLM Course", "publisher": "Hugging Face", "topic": "Generative AI", "difficulty": "Intermediate", "type": "Free Course", "why": "Hands-on Transformers, tokenizers, datasets, and fine-tuning.", "url": "https://huggingface.co/learn/llm-course"},

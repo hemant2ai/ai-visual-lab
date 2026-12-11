@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Visual Lab — From Zero to AI Engineer</title>
-  <link rel="stylesheet" href="./css/styles.css?v=20261210b" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261211a" />
 </head>
 <body>
   <header class="topbar">
@@ -20,6 +20,7 @@
         <button class="nav-btn" data-view="updates">AI Updates</button>
         <button class="nav-btn" data-view="resources">Resources</button>
         <button class="nav-btn" data-view="progress">Progress</button>
+        <button id="openSearchBtn" class="nav-btn" type="button" aria-label="Search curriculum and resources">Search (⌘K)</button>
         <button id="themeBtn" class="nav-btn" type="button" aria-label="Toggle color theme">☀️ Light</button>
       </nav>
     </div>
@@ -29,12 +30,12 @@
     <!-- HOME -->
     <section id="view-home" class="view active">
       <div class="hero">
-        <span class="tag">Open-Source · Zero Paid APIs · GitHub Pages Native</span>
-        <h1>Learn AI from Zero. Build Real Skills. Create Your AI Career.</h1>
-        <p>AI Visual Lab combines interactive visual simulators, runnable Python/PyTorch notebooks, progressive portfolio projects, and role-specific career pathways—from absolute beginner to production AI engineering.</p>
+        <span class="tag">Zero-Install · Browser-Native Canvas Labs · GitHub Pages</span>
+        <h1>The 15-Minute Visual Intuition Lab for AI.</h1>
+        <p>Play with Vectors, Backprop, RL Grid-World, Attention, LoRA, VRAM, and RAG in your browser before installing heavy toolchains—then level up into deep code-first courses and evaluated projects.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn" type="button" data-view="paths">Start Learning (Stage 1) →</button>
-          <button class="btn btn-ghost" type="button" data-view="visuals">Open Visual Lab</button>
+          <button class="btn" type="button" data-view="visuals">Open Visual Lab →</button>
+          <button class="btn btn-ghost" type="button" data-view="paths">6-Stage Learning Paths</button>
           <button class="btn btn-ghost" type="button" data-view="careers">Explore AI Careers</button>
         </div>
       </div>
@@ -241,6 +242,17 @@
     </section>
   </main>
 
-  <script type="module" src="./js/app.js?v=20261210b"></script>
+  <div id="searchModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:60; padding:40px 16px; overflow-y:auto;" role="dialog" aria-modal="true" aria-label="Global Search">
+    <div class="card" style="max-width:680px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <strong>Search AI Visual Lab (Modules, Visuals, Projects, Careers, Resources)</strong>
+        <button id="closeSearchBtn" class="btn btn-ghost btn-sm" type="button">Esc</button>
+      </div>
+      <input id="globalSearchInput" type="search" placeholder="Search e.g. LoRA, Backprop, RL, RAG, Karpathy, Rohit..." aria-label="Global search query" />
+      <div id="globalSearchResults" style="margin-top:12px; display:grid; gap:8px;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js?v=20261211a"></script>
 </body>
 </html>

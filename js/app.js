@@ -1,5 +1,5 @@
-import { exportProgressJSON, loadState, resetState, saveState } from "./state.js?v=20261210b";
-import { initVisuals } from "./visuals.js?v=20261210b";
+import { exportProgressJSON, loadState, resetState, saveState } from "./state.js?v=20261211a";
+import { initVisuals } from "./visuals.js?v=20261211a";
 
 let appState = loadState();
 let data = {};
@@ -65,6 +65,7 @@ function renderCurriculum() {
                   <option value="mastered" ${stMod === "mastered" ? "selected" : ""}>Mastered</option>
                 </select>
                 <button class="btn btn-ghost btn-sm toggle-bm" data-mid="${m.id}">${bookmarked ? "★ Saved" : "☆ Bookmark"}</button>
+                <button class="btn btn-ghost btn-sm jump-visual" type="button">Visual Lab →</button>
                 <a class="btn btn-ghost btn-sm" href="https://github.com/hemant2ai/ai-visual-lab/blob/main/${m.notebook}" target="_blank" rel="noopener">Notebook ↗</a>
               </div>
             </div>
@@ -78,9 +79,64 @@ function renderCurriculum() {
     sel.addEventListener("change", e => {
       appState.modules[e.target.dataset.mid] = e.target.value;
       saveState(appState);
-      renderCurriculum();
+      const openSearch = () => {
+    document.getElementById("searchModal").style.display = "block";
+    const inp = document.getElementById("globalSearchInput");
+    inp.value = "";
+    inp.focus();
+    renderGlobalSearch("");
+  };
+  const closeSearch = () => {
+    document.getElementById("searchModal").style.display = "none";
+  };
+  const renderGlobalSearch = (qRaw) => {
+    const q = qRaw.trim().toLowerCase();
+    const hits = [];
+    data.curriculum.stages.forEach(st => st.modules.forEach(m => {
+      if (!q || `${m.title} ${m.simple} ${m.technical}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Stage ${st.number}`, title: m.title, view: "paths" });
+      }
+    }));
+    data.projects.projects.forEach(p => {
+      if (!q || `${p.title} ${p.problem}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Project (${p.level})`, title: p.title, view: "projects" });
+      }
+    }));
+    data.careers.pathways.forEach(c => {
+      if (!q || `${c.title} ${c.tools.join(" ")}`.toLowerCase().includes(q)) {
+        hits.push({ kind: "Career", title: c.title, view: "careers" });
+      }
+    });
+    data.resources.resources.forEach(r => {
+      if (!q || `${r.title} ${r.publisher} ${r.topic}`.toLowerCase().includes(q)) {
+        hits.push({ kind: r.type, title: r.title, view: "resources" });
+      }
+    });
+    document.getElementById("globalSearchResults").innerHTML = hits.slice(0, 10).map(h => `
+      <button class="box" style="text-align:left; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" data-jump="${h.view}">
+        <span><strong>${h.title}</strong></span>
+        <span class="tag">${h.kind}</span>
+      </button>
+    `).join("") || `<div style="color:var(--muted);">No matches found.</div>`;
+    document.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => {
+      switchView(el.dataset.jump);
+      closeSearch();
+    }));
+  };
+  document.getElementById("openSearchBtn").addEventListener("click", openSearch);
+  document.getElementById("closeSearchBtn").addEventListener("click", closeSearch);
+  document.getElementById("globalSearchInput").addEventListener("input", e => renderGlobalSearch(e.target.value));
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+    if (e.key === "Escape") closeSearch();
+  });
+
+  renderCurriculum();
       renderProgressView();
     });
+  });
+  host.querySelectorAll(".jump-visual").forEach(btnEl => {
+    btnEl.addEventListener("click", () => switchView("visuals"));
   });
   host.querySelectorAll(".toggle-bm").forEach(btnEl => {
     btnEl.addEventListener("click", e => {
@@ -89,7 +145,59 @@ function renderCurriculum() {
       if (idx >= 0) appState.bookmarks.splice(idx, 1);
       else appState.bookmarks.push(id);
       saveState(appState);
-      renderCurriculum();
+      const openSearch = () => {
+    document.getElementById("searchModal").style.display = "block";
+    const inp = document.getElementById("globalSearchInput");
+    inp.value = "";
+    inp.focus();
+    renderGlobalSearch("");
+  };
+  const closeSearch = () => {
+    document.getElementById("searchModal").style.display = "none";
+  };
+  const renderGlobalSearch = (qRaw) => {
+    const q = qRaw.trim().toLowerCase();
+    const hits = [];
+    data.curriculum.stages.forEach(st => st.modules.forEach(m => {
+      if (!q || `${m.title} ${m.simple} ${m.technical}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Stage ${st.number}`, title: m.title, view: "paths" });
+      }
+    }));
+    data.projects.projects.forEach(p => {
+      if (!q || `${p.title} ${p.problem}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Project (${p.level})`, title: p.title, view: "projects" });
+      }
+    }));
+    data.careers.pathways.forEach(c => {
+      if (!q || `${c.title} ${c.tools.join(" ")}`.toLowerCase().includes(q)) {
+        hits.push({ kind: "Career", title: c.title, view: "careers" });
+      }
+    });
+    data.resources.resources.forEach(r => {
+      if (!q || `${r.title} ${r.publisher} ${r.topic}`.toLowerCase().includes(q)) {
+        hits.push({ kind: r.type, title: r.title, view: "resources" });
+      }
+    });
+    document.getElementById("globalSearchResults").innerHTML = hits.slice(0, 10).map(h => `
+      <button class="box" style="text-align:left; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" data-jump="${h.view}">
+        <span><strong>${h.title}</strong></span>
+        <span class="tag">${h.kind}</span>
+      </button>
+    `).join("") || `<div style="color:var(--muted);">No matches found.</div>`;
+    document.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => {
+      switchView(el.dataset.jump);
+      closeSearch();
+    }));
+  };
+  document.getElementById("openSearchBtn").addEventListener("click", openSearch);
+  document.getElementById("closeSearchBtn").addEventListener("click", closeSearch);
+  document.getElementById("globalSearchInput").addEventListener("input", e => renderGlobalSearch(e.target.value));
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+    if (e.key === "Escape") closeSearch();
+  });
+
+  renderCurriculum();
       renderProgressView();
     });
   });
@@ -255,7 +363,59 @@ async function boot() {
   document.getElementById("modeToggleBtn").addEventListener("click", () => {
     appState.explainMode = appState.explainMode === "simple" ? "technical" : "simple";
     saveState(appState);
-    renderCurriculum();
+    const openSearch = () => {
+    document.getElementById("searchModal").style.display = "block";
+    const inp = document.getElementById("globalSearchInput");
+    inp.value = "";
+    inp.focus();
+    renderGlobalSearch("");
+  };
+  const closeSearch = () => {
+    document.getElementById("searchModal").style.display = "none";
+  };
+  const renderGlobalSearch = (qRaw) => {
+    const q = qRaw.trim().toLowerCase();
+    const hits = [];
+    data.curriculum.stages.forEach(st => st.modules.forEach(m => {
+      if (!q || `${m.title} ${m.simple} ${m.technical}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Stage ${st.number}`, title: m.title, view: "paths" });
+      }
+    }));
+    data.projects.projects.forEach(p => {
+      if (!q || `${p.title} ${p.problem}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Project (${p.level})`, title: p.title, view: "projects" });
+      }
+    }));
+    data.careers.pathways.forEach(c => {
+      if (!q || `${c.title} ${c.tools.join(" ")}`.toLowerCase().includes(q)) {
+        hits.push({ kind: "Career", title: c.title, view: "careers" });
+      }
+    });
+    data.resources.resources.forEach(r => {
+      if (!q || `${r.title} ${r.publisher} ${r.topic}`.toLowerCase().includes(q)) {
+        hits.push({ kind: r.type, title: r.title, view: "resources" });
+      }
+    });
+    document.getElementById("globalSearchResults").innerHTML = hits.slice(0, 10).map(h => `
+      <button class="box" style="text-align:left; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" data-jump="${h.view}">
+        <span><strong>${h.title}</strong></span>
+        <span class="tag">${h.kind}</span>
+      </button>
+    `).join("") || `<div style="color:var(--muted);">No matches found.</div>`;
+    document.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => {
+      switchView(el.dataset.jump);
+      closeSearch();
+    }));
+  };
+  document.getElementById("openSearchBtn").addEventListener("click", openSearch);
+  document.getElementById("closeSearchBtn").addEventListener("click", closeSearch);
+  document.getElementById("globalSearchInput").addEventListener("input", e => renderGlobalSearch(e.target.value));
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+    if (e.key === "Escape") closeSearch();
+  });
+
+  renderCurriculum();
   });
 
   // Profile selectors
@@ -287,7 +447,59 @@ async function boot() {
         const parsed = JSON.parse(String(reader.result));
         appState = { ...loadState(), ...parsed };
         saveState(appState);
-        renderCurriculum(); renderAssessments(); renderProgressView(); renderPersonalPlan();
+        const openSearch = () => {
+    document.getElementById("searchModal").style.display = "block";
+    const inp = document.getElementById("globalSearchInput");
+    inp.value = "";
+    inp.focus();
+    renderGlobalSearch("");
+  };
+  const closeSearch = () => {
+    document.getElementById("searchModal").style.display = "none";
+  };
+  const renderGlobalSearch = (qRaw) => {
+    const q = qRaw.trim().toLowerCase();
+    const hits = [];
+    data.curriculum.stages.forEach(st => st.modules.forEach(m => {
+      if (!q || `${m.title} ${m.simple} ${m.technical}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Stage ${st.number}`, title: m.title, view: "paths" });
+      }
+    }));
+    data.projects.projects.forEach(p => {
+      if (!q || `${p.title} ${p.problem}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Project (${p.level})`, title: p.title, view: "projects" });
+      }
+    }));
+    data.careers.pathways.forEach(c => {
+      if (!q || `${c.title} ${c.tools.join(" ")}`.toLowerCase().includes(q)) {
+        hits.push({ kind: "Career", title: c.title, view: "careers" });
+      }
+    });
+    data.resources.resources.forEach(r => {
+      if (!q || `${r.title} ${r.publisher} ${r.topic}`.toLowerCase().includes(q)) {
+        hits.push({ kind: r.type, title: r.title, view: "resources" });
+      }
+    });
+    document.getElementById("globalSearchResults").innerHTML = hits.slice(0, 10).map(h => `
+      <button class="box" style="text-align:left; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" data-jump="${h.view}">
+        <span><strong>${h.title}</strong></span>
+        <span class="tag">${h.kind}</span>
+      </button>
+    `).join("") || `<div style="color:var(--muted);">No matches found.</div>`;
+    document.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => {
+      switchView(el.dataset.jump);
+      closeSearch();
+    }));
+  };
+  document.getElementById("openSearchBtn").addEventListener("click", openSearch);
+  document.getElementById("closeSearchBtn").addEventListener("click", closeSearch);
+  document.getElementById("globalSearchInput").addEventListener("input", e => renderGlobalSearch(e.target.value));
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+    if (e.key === "Escape") closeSearch();
+  });
+
+  renderCurriculum(); renderAssessments(); renderProgressView(); renderPersonalPlan();
       } catch { alert("Invalid progress JSON file."); }
     };
     reader.readAsText(file);
@@ -297,6 +509,58 @@ async function boot() {
       appState = resetState();
       applyTheme(); renderCurriculum(); renderAssessments(); renderProgressView(); renderPersonalPlan();
     }
+  });
+
+  const openSearch = () => {
+    document.getElementById("searchModal").style.display = "block";
+    const inp = document.getElementById("globalSearchInput");
+    inp.value = "";
+    inp.focus();
+    renderGlobalSearch("");
+  };
+  const closeSearch = () => {
+    document.getElementById("searchModal").style.display = "none";
+  };
+  const renderGlobalSearch = (qRaw) => {
+    const q = qRaw.trim().toLowerCase();
+    const hits = [];
+    data.curriculum.stages.forEach(st => st.modules.forEach(m => {
+      if (!q || `${m.title} ${m.simple} ${m.technical}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Stage ${st.number}`, title: m.title, view: "paths" });
+      }
+    }));
+    data.projects.projects.forEach(p => {
+      if (!q || `${p.title} ${p.problem}`.toLowerCase().includes(q)) {
+        hits.push({ kind: `Project (${p.level})`, title: p.title, view: "projects" });
+      }
+    }));
+    data.careers.pathways.forEach(c => {
+      if (!q || `${c.title} ${c.tools.join(" ")}`.toLowerCase().includes(q)) {
+        hits.push({ kind: "Career", title: c.title, view: "careers" });
+      }
+    });
+    data.resources.resources.forEach(r => {
+      if (!q || `${r.title} ${r.publisher} ${r.topic}`.toLowerCase().includes(q)) {
+        hits.push({ kind: r.type, title: r.title, view: "resources" });
+      }
+    });
+    document.getElementById("globalSearchResults").innerHTML = hits.slice(0, 10).map(h => `
+      <button class="box" style="text-align:left; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" data-jump="${h.view}">
+        <span><strong>${h.title}</strong></span>
+        <span class="tag">${h.kind}</span>
+      </button>
+    `).join("") || `<div style="color:var(--muted);">No matches found.</div>`;
+    document.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => {
+      switchView(el.dataset.jump);
+      closeSearch();
+    }));
+  };
+  document.getElementById("openSearchBtn").addEventListener("click", openSearch);
+  document.getElementById("closeSearchBtn").addEventListener("click", closeSearch);
+  document.getElementById("globalSearchInput").addEventListener("input", e => renderGlobalSearch(e.target.value));
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+    if (e.key === "Escape") closeSearch();
   });
 
   renderCurriculum();

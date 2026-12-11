@@ -3,38 +3,37 @@
 [![CI](https://github.com/hemant2ai/ai-visual-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/hemant2ai/ai-visual-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Interactive Workbench:** https://hemant2ai.github.io/ai-visual-lab/
+> **Live Visual Lab:** https://hemant2ai.github.io/ai-visual-lab/
 
-**Understand AI. Experiment with AI. Build with AI. Grow with AI.**  
-A progressive **6-stage visual learning platform** taking learners from zero background to Classical ML, Deep Learning, LLMs, Production AI Apps, and Career Readiness.
+**The Zero-Install Visual Intuition Lab for AI.**  
+Play with Vectors, Confusion Matrices, RL Grid-World, Backprop, BPE Tokenization, Self-Attention, LoRA, 4-bit VRAM, and RAG in your browser in 15 minutes—*before* setting up heavy multi-language dev environments.
 
 ---
 
-## 6-Stage Progressive Learning Path
+## Why Use `ai-visual-lab`?
 
-| Stage | Level | What You Learn & Experiment With |
+- **2-Second Browser Start:** No `uv`, `pnpm`, `rustc`, `CUDA`, or paid API keys required.
+- **Interactive `<canvas>` Intuition:** Drag a learning rate past `1.0` to watch Gradient Descent explode, trigger Dying ReLU live, or see `99%` Accuracy hide `0%` Recall.
+- **Fast On-Ramp to Deep Courses:** Once the intuition clicks, jump straight into code-heavy courses like [AI Engineering From Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) or Karpathy's [Zero to Hero](https://karpathy.ai/zero-to-hero.html) (linked in our Resources tab).
+
+## 6-Stage Learning Path + Interactive Visuals
+
+| Stage | Level | Interactive Visuals & Concepts |
 | :--- | :--- | :--- |
-| **Stage 1 — AI Foundations** | Beginner | AI vs ML vs DL vs GenAI, Vectors, Dot Product & Cosine Similarity |
-| **Stage 2 — Python & Classical ML** | Core | Python/NumPy/Pandas/SQL, Train/Val/Test, Linear Regression, K-Means, Confusion Matrix, Bias–Variance |
-| **Stage 3 — Deep Learning** | Neural Nets | Gradient Descent, Backpropagation & Chain Rule, Dying ReLU, PyTorch |
-| **Stage 4 — Generative AI & LLMs** | Modern AI | BPE Tokenization, Self-Attention (`Q·Kᵀ`), Pretraining / SFT / RLHF-DPO, LoRA, Sampling & 4-bit Weight VRAM |
-| **Stage 5 — Building Real AI Apps** | Production | RAG (chunking, retrieval quality, reranking, citations), ReAct Tool-Calling Agents, Evals |
-| **Stage 6 — Career & Upskilling** | Job-Ready | Personalised Path Generator, 5 AI Career Role Maps, Interview Drills, Foundations/Modern/Emerging tracker |
+| **1 — AI Foundations** | Beginner | AI vs ML vs DL vs GenAI, Vectors, Dot Product & Cosine Similarity |
+| **2 — Classical ML** | Core | Confusion Matrix (`Precision/Recall/F1`), Bias–Variance U-Curve, Linear Regression, K-Means, RL Grid-World |
+| **3 — Deep Learning** | Neural Nets | Gradient Descent Loss Curve, 2-Layer Backprop & Dying ReLU Network |
+| **4 — GenAI & LLMs** | Modern AI | BPE Subword Tokenizer, `Q·Kᵀ` Self-Attention Heatmap, Prompt Lab, LoRA Adapters, 4-bit Weight VRAM |
+| **5 — Real AI Apps** | Production | RAG Chunking & Overlap Simulator, ReAct Tool-Calling Loops, Evals |
+| **6 — Career & Upskilling** | Job-Ready | Personalised Path Generator, 6 Role Skill Maps, 12-Question Assessment, AI Updates |
 
-## Four Pillars
+## Known Limits & Contributing
 
-1. **Understand** — Visual explanations from first principles with accurate technical boundaries.
-2. **Experiment** — Live browser `<canvas>` simulators and *"Solve It"* challenges.
-3. **Build** — 8 runnable Python/NumPy notebooks (`notebooks/01`–`08`) with *"Predict before you run"* prompts.
-4. **Grow** — Role-specific career paths, interview Q&As, and continuous upskilling guidance.
+- Simulators use simplified toy dimensions (2–4D vectors, 4-token attention, character-level chunks) to make mechanisms transparent rather than benchmark production workloads.
+- Want to add a module or visual? Follow [`LESSON_TEMPLATE.md`](LESSON_TEMPLATE.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## Known Limits
-
-- Interactive simulators use small toy dimensions (2–4D vectors, 4-token attention, GQA-8 VRAM approximation) to make mechanisms transparent rather than benchmark production workloads.
-
-## Local Setup & Tests
+## Local Tests
 
 ```bash
-pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
